@@ -1,0 +1,26 @@
+[
+  {
+    "template": "Controller.txt",
+    "output": "Controllers/{{Entity}}Controller.cs"
+  },
+  {
+    "template": "Service.txt",
+    "output": "Services/{{Entity}}Service.cs"
+  },
+  {
+    "template": "Repository.txt",
+    "output": "Repositories/{{Entity}}Repository.cs"
+  },
+  {
+    "template": "Config.txt",
+    "output": "Data/{{Entity}}Config.cs"
+  },
+  {
+    "template": "Model.txt",
+    "output": "Models/{{Entity}}.cs"
+  },
+  {
+    "template": "DTO.txt",
+    "output": "DTOs/{{Entity}}DTOs/AddOrUpd{{Entity}}DTO.cs"
+  }
+]

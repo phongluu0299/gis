@@ -1,0 +1,8 @@
+namespace gis.Models
+{
+    public class {{Entity}}
+    {
+        public int {{Entity}}ID { get; set; }
+        public string {{Entity}}Name { get; set; } = string.Empty;
+    }
+}

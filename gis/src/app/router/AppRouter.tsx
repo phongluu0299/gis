@@ -1,3 +1,5 @@
+import PermissionUser from "@/features/permission-user/pages/PermissionUser";
+import PermissionPage from "@/features/permission-page/pages/PermissionPage";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "@/app/layouts/MainLayout";
@@ -8,6 +10,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import ReportPage from "@/features/report/pages/ReportPage";
 import MapPage from "@/features/map/pages/MapPage"; 
 import Permission from "@/features/permission/pages/Permission";
+import User from "@/features/user/pages/User";
 const router = createBrowserRouter([
  
   {
@@ -23,22 +26,26 @@ const router = createBrowserRouter([
             element: <ReportPage />,
           },
           {
-            index: true,
+            path: "/permission-user",
+            element: <PermissionUser />,
+          },
+          {
+            path: "/permission-page",
+            element: <PermissionPage />,
+          },
+          {
             path: "/permission-group",
             element: <Permission />,
           },
           {
-            index: true,
-            path: "/permission-user",
+            path: "/permission",
             element: <Permission />,
           },
           {
-            index: true,
             path: "/user",
-            element: <Permission />,
+            element: <User />,
           },
           {
-            index: true,
             path: "/map",
             element: <MapPage />,
           }

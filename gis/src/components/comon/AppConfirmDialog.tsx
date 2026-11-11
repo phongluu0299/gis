@@ -19,7 +19,6 @@ type AppConfirmDialogProps = {
   errorMessage?: string;
 };
 
-/** Resolving onConfirm closes the dialog; rejecting keeps it open for retry. */
 export function AppConfirmDialog({
   open,
   onOpenChange,

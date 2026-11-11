@@ -3,6 +3,7 @@
     public class ParamListPermissionDTO
     {
         public string? PermissionName { get; set; }
+        public string? Description { get; set; }
     }
 
     public class ListPermissionDTO

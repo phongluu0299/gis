@@ -1,0 +1,17 @@
+using FluentValidation;
+
+namespace gis.DTOs.{{Entity}}DTOs
+{
+    public class AddOrUpd{{Entity}}DTO
+    {
+        public string {{Entity}}Name { get; set; } = string.Empty;
+    }
+
+    public class AddOrUpd{{Entity}}Validator : AbstractValidator<AddOrUpd{{Entity}}DTO>
+    {
+        public AddOrUpd{{Entity}}Validator()
+        {
+            RuleFor(x => x.{{Entity}}Name).NotEmpty().MaximumLength(150);
+        }
+    }
+}

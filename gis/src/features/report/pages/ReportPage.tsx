@@ -2,15 +2,15 @@ import { reportService } from "../services/reportservice";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { ReportRequest, ReportResponse } from "../types/reporttype";
-import dayjs from "dayjs";
+import { appDate } from "@/lib/date-time";
 import { toast } from "sonner";
 import AppTableNoPagination from "@/components/comon/AppTable/AppTableNoPagination";
 import { downloadBase64File } from "@/utils/downloadBase64File";
 import ReportMainFiltert from "../components/ReportMainFiltert";
 import { reportColumns } from "../components/ReportColumns";
 
-const fromDateDefault = dayjs().startOf("month").format("YYYY-MM-DD");
-const todayDefault = dayjs().format("YYYY-MM-DD");
+const fromDateDefault = appDate().startOf("month").format("YYYY-MM-DD");
+const todayDefault = appDate().format("YYYY-MM-DD");
 const defaultFilters: ReportRequest = {
   environment: "-1",
   unitId: -1,

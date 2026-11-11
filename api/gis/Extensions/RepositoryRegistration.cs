@@ -20,6 +20,9 @@ namespace gis.Extensions
             services.AddScoped<DongHoKhachHangRepository>();
             services.AddScoped<GhiThuTheoKyRepository>();
             services.AddScoped<PermissionRepository>();
+            services.AddScoped<PageRepository>();
+            services.AddScoped<PermissionPageRepository>();
+            services.AddScoped<PermissionUserRepository>();
             return services;
         }
     }

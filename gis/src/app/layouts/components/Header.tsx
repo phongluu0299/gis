@@ -1,8 +1,22 @@
 import UserDropdown from "./UserDropdown";
 import { NavLink } from "react-router-dom";
-
-import { menuItems } from "../constants/menuItems";
+ 
+import {pageService} from "@/services/page.service";
+import {useAuthStore} from "@/stores/useAuthStore";
+import { useQuery } from "@tanstack/react-query";
+import { DynamicIcon, type IconName } from 'lucide-react/dynamic';
 export default function Header() {
+
+  const { user } = useAuthStore();
+  const userId = user?.userId;
+const { data, isLoading } = useQuery({
+  queryKey: ["page", "getMenuItem", userId],
+  queryFn: () => pageService.getMenuItem(userId!),
+  enabled: userId != null && userId > 0,
+  staleTime: 60 * 60 * 1000,
+});
+
+
   return (
     <header className="flex h-14 items-center justify-between rounded-xl bg-white px-6 shadow-[0_12px_35px_rgba(15,23,42,0.08)]">
       <div className="flex items-center gap-4">
@@ -18,7 +32,18 @@ export default function Header() {
           </div>
         </div>
         <div className="relative flex flex-column gap-1">
-          {menuItems.map((item) => item.type === "link" && (
+          {isLoading && <NavLink
+              key="link-loading"
+              to="#"
+              className="text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+            >
+              <span className="h-5 w-5 shrink-0 bg-slate-200 animate-pulse" />
+              <span className="overflow-hidden whitespace-nowrap transition-all duration-300">
+                Loading...
+              </span>
+            </NavLink>
+            }
+          {!isLoading && data?.data.map((item) => item.type === "link" && (
             
             <NavLink
               key={item.path}
@@ -32,7 +57,7 @@ export default function Header() {
                 ].join(" ")
               }
             >
-              <item.icon className="h-5 w-5 shrink-0" />
+              <DynamicIcon name={item.icon as IconName} className="h-5 w-5 shrink-0" />
               <span className="overflow-hidden whitespace-nowrap transition-all duration-300">
                 {item.label}
               </span>

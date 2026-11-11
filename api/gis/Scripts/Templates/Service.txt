@@ -1,0 +1,46 @@
+using gis.DTOs.{{Entity}}DTOs;
+using gis.Models;
+
+namespace gis.Services
+{
+    public class {{Entity}}Service
+    {
+        private readonly UnitOfWork _unitOfWork;
+
+        public {{Entity}}Service(UnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public Task<IEnumerable<{{Entity}}>> GetAllAsync() => _unitOfWork.{{Entity}}Repository.GetAllAsync();
+
+        public async Task<{{Entity}}?> GetByIdAsync(int id) => await _unitOfWork.{{Entity}}Repository.GetByIdAsync(id);
+
+        public async Task<int> AddAsync(AddOrUpd{{Entity}}DTO request)
+        {
+            var entity = new {{Entity}} { {{Entity}}Name = request.{{Entity}}Name };
+            await _unitOfWork.{{Entity}}Repository.AddAsync(entity);
+            await _unitOfWork.SaveChangesAsync();
+            return entity.{{Entity}}ID;
+        }
+
+        public async Task<bool> UpdateAsync(int id, AddOrUpd{{Entity}}DTO request)
+        {
+            var entity = await GetByIdAsync(id);
+            if (entity == null) return false;
+            entity.{{Entity}}Name = request.{{Entity}}Name;
+            _unitOfWork.{{Entity}}Repository.Update(entity);
+            await _unitOfWork.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> RemoveAsync(int id)
+        {
+            var entity = await GetByIdAsync(id);
+            if (entity == null) return false;
+            _unitOfWork.{{Entity}}Repository.Remove(entity);
+            await _unitOfWork.SaveChangesAsync();
+            return true;
+        }
+    }
+}

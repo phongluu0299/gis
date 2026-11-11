@@ -4,7 +4,7 @@ import type { ReportRequest } from "../types/reporttype";
 import { toast } from "sonner";
 import AppSelect from "@/components/comon/AppSelect/AppSelect";
 import type { Option } from "@/types/basetype";
-import { useAppOptions, useServiceOptions, useUnitOptions } from "@/hooks/comboboxHook";
+
 import { Download, Filter, Search } from "lucide-react";
 import ReportFilter from "./ReportFilter";
 import { Spinner } from "@/components/ui/spinner";
@@ -64,9 +64,7 @@ const ReportMainFiltert = ({setSearchParams, searchParams, refetch, isFetching, 
         value: "sandbox",
       },
     ];
-  const { data: unitOptions = [] } = useUnitOptions();
-  const { data: appOptions = [] } = useAppOptions();
-  const { data: serviceOptions = [] } = useServiceOptions();
+
   const onSearch = (values: ReportRequest) => {
     const fail = (message: string) => {
       toast.error(message, { id: "report-validation" });
@@ -220,75 +218,6 @@ const ReportMainFiltert = ({setSearchParams, searchParams, refetch, isFetching, 
                   options={envOptions}
                   value={field.value == null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value)}
-                />
-              )}
-            />
-          </div>
-
-          <div className="min-w-0 space-y-2">
-            <label
-              htmlFor="unitId"
-              className="block text-sm font-medium text-slate-700"
-            >
-              Đơn vị
-            </label>
-
-            <Controller
-              name="unitId"
-              control={control}
-              render={({ field }) => (
-                <AppSelect
-                  id="unitId"
-                  placeholder="Chọn đơn vị"
-                  options={unitOptions}
-                  value={field.value == null ? undefined : String(field.value)}
-                  onValueChange={(value) => field.onChange(Number(value))}
-                />
-              )}
-            />
-          </div>
-
-          <div className="min-w-0 space-y-2">
-            <label
-              htmlFor="appId"
-              className="block text-sm font-medium text-slate-700"
-            >
-              Ứng dụng
-            </label>
-
-            <Controller
-              name="appId"
-              control={control}
-              render={({ field }) => (
-                <AppSelect
-                  id="appId"
-                  placeholder="Chọn ứng dụng"
-                  options={appOptions}
-                  value={field.value == null ? undefined : String(field.value)}
-                  onValueChange={(value) => field.onChange(Number(value))}
-                />
-              )}
-            />
-          </div>
-
-          <div className="min-w-0 space-y-2">
-            <label
-              htmlFor="serviceId"
-              className="block text-sm font-medium text-slate-700"
-            >
-              Dịch vụ
-            </label>
-
-            <Controller
-              name="serviceId"
-              control={control}
-              render={({ field }) => (
-                <AppSelect
-                  id="serviceId"
-                  placeholder="Chọn dịch vụ"
-                  options={serviceOptions}
-                  value={field.value == null ? undefined : String(field.value)}
-                  onValueChange={(value) => field.onChange(Number(value))}
                 />
               )}
             />

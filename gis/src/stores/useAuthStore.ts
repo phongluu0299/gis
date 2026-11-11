@@ -11,6 +11,7 @@ type AuthState = {
   user: AuthUser | null;
   setUser: (user: AuthUser) => void;
   clearUser: () => void;
+  
 };
 
 export const useAuthStore = create<AuthState>((set) => ({

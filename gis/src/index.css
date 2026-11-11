@@ -63,9 +63,40 @@ body {
       focus:ring-4 focus:ring-indigo-50;
   }
   .app-text-input-default{
-    @apply h-11 bg-white px-3 focus-visible:ring-2 focus-visible:ring-indigo-100;
+    @apply h-11 rounded-lg border border-input bg-white px-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-indigo-100;
   }
   .app-textarea-default{
-    @apply min-h-28 resize-y bg-white px-3 py-3 focus-visible:ring-2 focus-visible:ring-indigo-100;
+    @apply min-h-28 resize-y rounded-lg border border-input bg-white px-3 py-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-indigo-100;
+  }
+  .app-form-control {
+    @apply h-11 w-full min-w-0 rounded-lg border border-input bg-white px-3 text-sm text-slate-700 outline-none transition-colors
+      focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-indigo-100
+      disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-50
+      aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-red-100;
+  }
+  .app-choice-input {
+    @apply size-4 shrink-0 cursor-pointer border border-input accent-(--color-primary) outline-none
+      focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-2
+      disabled:cursor-not-allowed disabled:opacity-50
+      aria-invalid:ring-2 aria-invalid:ring-red-200;
+  }
+  .app-choice-label {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-input bg-white px-3 py-2 text-sm text-slate-700
+      has-checked:border-indigo-300 has-checked:bg-indigo-50 has-disabled:cursor-not-allowed has-disabled:opacity-50;
+  }
+  .app-switch-input {
+    @apply relative h-6 w-11 appearance-none rounded-full border border-slate-300 bg-slate-200 transition-colors
+      checked:border-(--color-primary) checked:bg-(--color-primary)
+      before:absolute before:top-0.5 before:left-0.5 before:size-4 before:rounded-full before:bg-white before:shadow-sm
+      before:transition-transform checked:before:translate-x-5;
+  }
+  .app-range-input {
+    @apply cursor-pointer border-0 bg-transparent px-0 accent-(--color-primary);
+  }
+  .app-color-input {
+    @apply cursor-pointer p-1;
+  }
+  .app-file-input {
+    @apply py-2 file:mr-3 file:rounded-md file:bg-indigo-50 file:px-3 file:text-indigo-700;
   }
 }

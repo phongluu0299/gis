@@ -32,13 +32,19 @@ UserKey
       type: "link",
       label: "Nhóm quyền",
       icon: Users,
-      path: "/permission-group",
+      path: "/permission",
     },
     {
       type: "link",
       label: "Phân quyền",
       icon: UserKey,
       path: "/permission-user",
+    },
+    {
+      type: "link",
+      label: "Phân quyền trang",
+      icon: UserKey,
+      path: "/permission-page",
     },
      {
       type: "link",

@@ -1,10 +1,11 @@
 import { axiosClient } from "@/lib/axios";
-import type { Option } from "../types/basetype";
+import type { Option, Result } from "../types/basetype";
+import type { MenuItem } from "@/app/layouts/constants/menuItems";
 
-export const optionService = {
+export const pageService = {
 
-  unitOptions: async (): Promise<Option[]> => {
-    const response = await axiosClient.get<Option[]>("/options/unit");
+  getMenuItem: async (id:number): Promise<Result<MenuItem[]>> => {
+    const response = await axiosClient.get<Result<MenuItem[]>>(`/page/menuItem/${id}`);
     return response.data;
   },
   appOptions: async (): Promise<Option[]> => {

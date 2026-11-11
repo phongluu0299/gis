@@ -8,17 +8,9 @@ namespace gis.Models
 
         public int? Parent { get; set; }
 
-        public string? Display { get; set; }
-
-        public string Title { get; set; }
+        public string Display { get; set; }
 
         public string Symbol { get; set; }
-
-        public string? Area { get; set; }
-
-        public string Controller { get; set; }
-
-        public string Action { get; set; }
 
         public string? Param { get; set; }
 
@@ -27,6 +19,8 @@ namespace gis.Models
         public int? Sort { get; set; }
 
         public bool IsNav { get; set; }
-        public string? Background { get; set; }
+        public string? Api { get; set; }
+        public string? Role { get; set; }
+        public string? Type { get; set; }
     }
 }

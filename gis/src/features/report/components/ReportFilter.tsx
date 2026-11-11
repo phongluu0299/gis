@@ -1,3 +1,4 @@
+import { appDate } from "@/lib/date-time";
 
 
 import AppSelect from "@/components/comon/AppSelect/AppSelect";
@@ -22,8 +23,8 @@ const quarterOptions: Option[] = [
   { label: "Quý 4", value: "4" },
 ];
 const yearOptions: Option[] = Array.from({ length: 10 }, (_, index) => ({
-  label: String(new Date().getFullYear() - index),
-  value: String(new Date().getFullYear() - index),
+  label: String(appDate().year() - index),
+  value: String(appDate().year() - index),
 }));
 
 const ReportFilter = ({ control,

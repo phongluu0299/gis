@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { permissionService } from "../services/permission.service";
 import type {
-  ListPermission,
+  DeletePermission,
+  Permission,
   ParamListPermission,
 } from "../types/permission.types";
 
@@ -16,17 +17,20 @@ import { Button } from "@/components/ui/button";
 
 import {RotateCw} from "lucide-react";
 import EditPermissionDialog from "../components/EditPermissionDialog";
+import { AppConfirmDialog } from "@/components/comon/AppConfirmDialog";
 const defaultFilters: ParamListPermission = {
   permissionName: "",
+  description: ""
 };
 
-const EMPTY_DATA: ListPermission[] = [];
+const EMPTY_DATA: Permission[] = [];
 
 export default function Permission() {
+
+  //Block data table
   const [searchParams, setSearchParams] =
     useState<ParamListPermission>(defaultFilters);
 
-  
   const { data, isLoading, refetch, isFetching, error, isError } = useQuery({
     queryKey: ["permission", "get", searchParams],
     queryFn: () => permissionService.get(searchParams),
@@ -34,15 +38,6 @@ export default function Permission() {
   });
 
   const permissions = data?.data ?? EMPTY_DATA;
-
-  useEffect(() => {
-    if (data && data.code >= 400) {
-      console.log(data.data);
-      toast.error(data.message || "Có lỗi xảy ra", {
-        id: "permission-error",
-      });
-    }
-  }, [data]);
 
   useEffect(() => {
     if (isError) {
@@ -53,19 +48,50 @@ export default function Permission() {
     }
   }, [isError, error]);
 
+  const handleSearch = (params: ParamListPermission) => {
+    if (((params.permissionName ?? "") === (searchParams.permissionName ?? "")) &&
+    ((params.description ?? "") === (searchParams.description ?? ""))
+    ) {
+      void refetch();
+      return;
+    }
+    setSearchParams(params);
+  };
+  //End-Block data table
 
+  //Block set action
   const [editPermissionId, setEditPermissionId] = useState<number | null>(null);
-  const [openEditDialog, setOpenEditDialog] = useState(false);
+  const [deletePermissionState, setDeletePermissionState] = useState<DeletePermission | null>(null);
   const columns = permissionColumns({
-  onEdit: (id) => {
-    setEditPermissionId(id);
-    setOpenEditDialog(true);
-  },
-  onDelete: (id) => {
-    alert(`Deleting permission with ID: ${id}`);
-  },
- 
-});
+    onEdit: (id) => {
+      setEditPermissionId(id);
+    },
+    onDelete: (listPermission) => {
+      setDeletePermissionState({
+        permissionID: listPermission.permissionID,
+        permissionName: listPermission.permissionName,
+      });
+    },
+  });
+  //End-Block set action
+  //Block delete
+  const queryClient = useQueryClient();
+  const mutationDelete = useMutation({ 
+    mutationFn: permissionService.delete,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["permission", "get"] });
+      toast.success("Xóa quyền thành công", { id: "permission-success" });
+    },
+    onError: (err) => {
+      toast.error(err.message || "Có lỗi xảy ra", { id: "permission-error" });
+    },
+  });
+  const deletePermission = (id: number | null) => {
+    if (id !== null) {
+      return mutationDelete.mutateAsync(id);
+    }
+  };
+  //End-Block delete
   return (
   <>
     <div className="space-y-6 p-4">
@@ -78,9 +104,7 @@ export default function Permission() {
       </div>
 
        <PermissionFilter
-        setSearchParams={setSearchParams}
-       
-        refetch={refetch}
+        onSearch={handleSearch}
         isFetching={isFetching}
         defaultFilters={defaultFilters}
       /> 
@@ -98,22 +122,50 @@ export default function Permission() {
             <RotateCw className="h-4 w-4" />
            </Button>
         </div>
-        <AppTable
-          data={permissions}
-          columns={columns}
-          isloading={isLoading}
-        />
+        {isError && (
+          <div role="alert" className="space-y-2 px-4 pb-4 text-red-600">
+            <p>
+              {data
+                ? "Không thể cập nhật danh sách. Dữ liệu bên dưới có thể chưa mới nhất."
+                : "Không thể tải danh sách quyền."}
+              {" "}{error.message}
+            </p>
+            <Button type="button" variant="outline" disabled={isFetching} onClick={() => refetch()}>
+              {isFetching ? "Đang thử lại..." : "Thử lại"}
+            </Button>
+          </div>
+        )}
+        {(!isError || data !== undefined) && (
+          <AppTable
+            data={permissions}
+            columns={columns}
+            isloading={isLoading}
+            bordered
+          />
+        )}
        
       </div>
     </div>
 
     {editPermissionId !== null && (
       <EditPermissionDialog
+        key={editPermissionId}
         id={editPermissionId}
-        open={openEditDialog}
-        onOpenChange={setOpenEditDialog}
+        open={!!editPermissionId}
+        onOpenChange={(open) => {
+          if (!open) setEditPermissionId(null);
+        }}
       />
     )}
+
+    <AppConfirmDialog
+      open={!!deletePermissionState?.permissionID}
+      onOpenChange={(open) => {
+          if (!open) setDeletePermissionState(null);
+        }}
+      onConfirm={() => deletePermission(deletePermissionState?.permissionID ?? null)}
+      description={`Bạn chắc chắn muốn xóa quyền "${deletePermissionState?.permissionName}"?`}
+    />
   </>
   );
 }

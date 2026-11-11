@@ -10,7 +10,7 @@ namespace gis.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    [Authorize(Roles = "Map")]
     public class WaterMeterController : ControllerBase
     {
         private readonly DongHoKhachHangService dongHoKhachHangService;

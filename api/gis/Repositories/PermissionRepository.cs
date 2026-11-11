@@ -18,7 +18,7 @@ namespace gis.Repositories
         {
 
             return await _context.Permissions
-                .Where(c => c.PermissionName.Contains(request.PermissionName ?? ""))
+                .Where(c => c.PermissionName.Contains(request.PermissionName ?? "") && (c.Description == null || c.Description.Contains(request.Description ?? "")))
                 .Select(p => new ListPermissionDTO
                 {
                     PermissionID = p.PermissionID,

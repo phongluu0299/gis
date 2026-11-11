@@ -53,10 +53,10 @@ export default function AddPermissionDialog() {
     if (mutation.isPending) return;
     try {
       const result = await mutation.mutateAsync(values);
+      await queryClient.invalidateQueries({ queryKey: ["permission", "get"] });
       toast.success(result.message || "Thêm quyền thành công");
       reset();
       setOpen(false);
-      await queryClient.invalidateQueries({ queryKey: ["permission", "get"] });
     } catch (error) {
       handleFormError({
         error,
@@ -88,9 +88,6 @@ export default function AddPermissionDialog() {
           <DialogTitle className="text-xl font-semibold tracking-tight">
             Thêm quyền
           </DialogTitle>
-          <DialogDescription className="text-sm leading-6 text-slate-500">
-            Tạo nhóm quyền mới để quản lý truy cập hệ thống.
-          </DialogDescription>
         </DialogHeader>
         <form
           onSubmit={handleSubmit(onSubmit)}

@@ -8,7 +8,7 @@ namespace gis.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    [Authorize(Roles = "Map")]
     public class WaterSupplyStationController : ControllerBase
     {
         private readonly WaterSupplyStationService waterSupplyStationService;

@@ -30,8 +30,6 @@ namespace gis.Services
             {
                 return new Result<LoginResponse>(StatusCodes.Status404NotFound, "Người dùng không tồn tại");
             }
-            string md5Hash = Utilities.Md5(loginRequest.password);
-            string sha256Hash = Utilities.Sha256(loginRequest.password);
             if (VerifyPassword(loginRequest.password, user))
             {
                 var refreshToken = GenerateRefreshToken(user);
@@ -59,7 +57,8 @@ namespace gis.Services
         }
         private LoginResponse GetToken(User user, string refreshToken)
         {
-            var token = _jwtHelper.GenerateToken(user);
+            var listRole = _unitOfWork.UserRepository.GetListRole(user.UserID).Result;
+            var token = _jwtHelper.GenerateToken(user, listRole);
             return new LoginResponse
             {
                 AccessToken = token,
@@ -68,7 +67,7 @@ namespace gis.Services
                 RefreshToken = refreshToken
             };
         }
-
+    
         private bool VerifyPassword(string password, User user)
         {
             string randomCode = user.RandomCode ?? "";
@@ -108,8 +107,9 @@ namespace gis.Services
             // Rotate: xóa refresh token cũ
             _cache.Remove($"refresh:{oldTokenHash}");
 
+            var listRole = await _unitOfWork.UserRepository.GetListRole(user.UserID);
             var newAccessToken =
-                _jwtHelper.GenerateToken(user);
+                _jwtHelper.GenerateToken(user, listRole);
 
             var newRefreshToken =
                 _jwtHelper.GenerateRefreshToken();

@@ -19,6 +19,9 @@ namespace gis.Extensions
             services.AddScoped<DongHoKhachHangService>();
             services.AddScoped<GhiThuTheoKyService>();
             services.AddScoped<PermissionService>();
+            services.AddScoped<PageService>();
+            services.AddScoped<PermissionPageService>();
+            services.AddScoped<PermissionUserService>();
             return services;
         }
     }

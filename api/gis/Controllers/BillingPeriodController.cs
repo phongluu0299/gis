@@ -11,7 +11,7 @@ namespace gis.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    [Authorize(Roles = "Map")]
     public class BillingPeriodController : ControllerBase
     {
         private readonly GhiThuTheoKyService ghiThuTheoKyService;

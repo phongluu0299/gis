@@ -73,8 +73,8 @@ export default function AppSelect({
       <PopoverContent
         align="start"
         className="
-       z-[1000]
-    w-[var(--radix-popover-trigger-width)]
+       z-1000
+    w-(--radix-popover-trigger-width)
     overflow-hidden rounded-xl
     border border-slate-200 bg-white p-0
     text-slate-700
@@ -83,7 +83,7 @@ export default function AppSelect({
       >
         <Command  className="
       rounded-xl bg-white text-slate-700
-      [&_[cmdk-input-wrapper]]:border-slate-100
+      **:[[cmdk-input-wrapper]]:border-slate-100
     ">
           <CommandInput placeholder="Tìm kiếm..." className="
         h-10 border-0 bg-transparent text-[13px]

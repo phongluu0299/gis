@@ -8,7 +8,7 @@ namespace gis.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    [Authorize(Roles = "Map")]
     public class LegendController : Controller
     {
         private readonly LegendService legendService;

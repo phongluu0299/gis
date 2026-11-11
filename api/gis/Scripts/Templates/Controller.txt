@@ -1,0 +1,90 @@
+using gis.DTOs.{{Entity}}DTOs;
+using gis.Helpers;
+using gis.Models;
+using gis.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace gis.Controllers
+{
+    [ApiController]
+    [Route("[controller]")]
+    public class {{Entity}}Controller : Controller
+    {
+        private readonly {{Entity}}Service {{entity}}Service;
+
+        public {{Entity}}Controller({{Entity}}Service {{entity}}Service)
+        {
+            this.{{entity}}Service = {{entity}}Service;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            try
+            {
+                return Ok(new Result<IEnumerable<{{Entity}}>> { Code = 200, Message = "", Data = await {{entity}}Service.GetAllAsync() });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Result<string> { Code = 500, Message = "Lỗi hệ thống", Data = ex.Message });
+            }
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetByID(int id)
+        {
+            try
+            {
+                var entity = await {{entity}}Service.GetByIdAsync(id);
+                if (entity == null) return NotFound(new Result<string?> { Code = 404, Message = "Không tìm thấy dữ liệu" });
+                return Ok(new Result<{{Entity}}> { Code = 200, Message = "", Data = entity });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Result<string> { Code = 500, Message = "Lỗi hệ thống", Data = ex.Message });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Add([FromBody] AddOrUpd{{Entity}}DTO request)
+        {
+            try
+            {
+                var id = await {{entity}}Service.AddAsync(request);
+                return Ok(new Result<int> { Code = 200, Message = "Thêm thành công", Data = id });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Result<string> { Code = 500, Message = "Lỗi hệ thống", Data = ex.Message });
+            }
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, [FromBody] AddOrUpd{{Entity}}DTO request)
+        {
+            try
+            {
+                if (!await {{entity}}Service.UpdateAsync(id, request)) return NotFound(new Result<string?> { Code = 404, Message = "Không tìm thấy dữ liệu" });
+                return Ok(new Result<int> { Code = 200, Message = "Cập nhật thành công", Data = id });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Result<string> { Code = 500, Message = "Lỗi hệ thống", Data = ex.Message });
+            }
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                if (!await {{entity}}Service.RemoveAsync(id)) return NotFound(new Result<string?> { Code = 404, Message = "Không tìm thấy dữ liệu" });
+                return Ok(new Result<int> { Code = 200, Message = "Xóa thành công", Data = id });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Result<string> { Code = 500, Message = "Lỗi hệ thống", Data = ex.Message });
+            }
+        }
+    }
+}

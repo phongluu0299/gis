@@ -9,7 +9,7 @@ namespace gis.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    [Authorize(Roles = "Map")]
     public class RanhGioiController : ControllerBase
     {
         private readonly RanhGioiService ranhGioiService;

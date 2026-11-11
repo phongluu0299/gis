@@ -15,6 +15,9 @@ public class UnitOfWork
     public DongHoKhachHangRepository DongHoKhachHangRepository { get; }
     public GhiThuTheoKyRepository GhiThuTheoKyRepository { get; }
     public PermissionRepository PermissionRepository { get; }
+    public PageRepository PageRepository { get; }
+    public PermissionPageRepository PermissionPageRepository { get; }
+    public PermissionUserRepository PermissionUserRepository { get; }
     public UnitOfWork(
         AppDbContext context,
         AuthRepository authRepository,
@@ -25,7 +28,10 @@ public class UnitOfWork
         WaterSupplyStationRepository waterSupplyStationRepository,
         DongHoKhachHangRepository dongHoKhachHangRepository,
         GhiThuTheoKyRepository ghiThuTheoKyRepository,
-        PermissionRepository permissionRepository
+        PermissionRepository permissionRepository,
+        PageRepository pageRepository,
+        PermissionPageRepository permissionPageRepository,
+        PermissionUserRepository permissionUserRepository
         )
     {
         _context = context;
@@ -38,6 +44,9 @@ public class UnitOfWork
         DongHoKhachHangRepository = dongHoKhachHangRepository;
         GhiThuTheoKyRepository = ghiThuTheoKyRepository;
         PermissionRepository = permissionRepository;
+        PageRepository = pageRepository;
+        PermissionPageRepository = permissionPageRepository;
+        PermissionUserRepository = permissionUserRepository;
     }
 
     public Task<int> SaveChangesAsync()

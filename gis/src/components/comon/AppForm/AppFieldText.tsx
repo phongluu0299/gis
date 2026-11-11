@@ -1,49 +1,28 @@
-import { useId, type ComponentProps, type ReactNode } from "react";
-
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import type { ComponentProps } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { AppFieldFrame } from "./AppFieldFrame";
+import type { AppFieldProps } from "./app-field.types";
+import { useAppField } from "./useAppField";
 
-type AppFieldTextProps = ComponentProps<typeof Input> & {
-  label: ReactNode;
-  error?: { message?: string };
-  fieldClassName?: string;
-};
+export type AppFieldTextProps = ComponentProps<typeof Input> & AppFieldProps;
 
 export function AppFieldText({
-  label,
-  error,
-  fieldClassName,
-  id,
-  required,
-  className,
-  "aria-describedby": describedBy,
+  label, description, error, fieldClassName, id, required, disabled, className,
   ...inputProps
 }: AppFieldTextProps) {
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
-  const errorId = `${inputId}-error`;
-  const descriptionIds = [describedBy, error?.message ? errorId : undefined]
-    .filter(Boolean)
-    .join(" ") || undefined;
-
+  const field = useAppField({ ...inputProps, id, description, error });
   return (
-    <Field className={fieldClassName} data-invalid={!!error}>
-      <FieldLabel htmlFor={inputId}>
-        {label}
-        {required && <span className="text-red-600" aria-hidden="true">*</span>}
-      </FieldLabel>
+    <AppFieldFrame {...field} {...{ label, description, error, fieldClassName, required, disabled }}>
       <Input
         type="text"
         {...inputProps}
-        id={inputId}
+        {...field}
         required={required}
+        disabled={disabled}
         aria-required={required || inputProps["aria-required"]}
-        aria-invalid={error ? true : inputProps["aria-invalid"]}
-        aria-describedby={descriptionIds}
-        className={cn("app-text-input-default", className)}
+        className={cn("app-text-input-default h-11 bg-white px-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-indigo-100", className)}
       />
-      <FieldError id={errorId} errors={[error]} />
-    </Field>
+    </AppFieldFrame>
   );
 }

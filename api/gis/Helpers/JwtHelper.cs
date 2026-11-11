@@ -1,4 +1,5 @@
-﻿using gis.Models;
+﻿using gis.DTOs.UserDTO;
+using gis.Models;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -15,7 +16,7 @@ public class JwtHelper
     {
         _configuration = configuration;
     }
-    public string GenerateToken(User user)
+    public string GenerateToken(User user, IEnumerable<RolesDTO> rolesDTOs)
     {
         var jwt = _configuration.GetSection("Jwt");
 
@@ -30,9 +31,13 @@ public class JwtHelper
 
 
         };
-        if(user.UserName == "admin")
+        if(user.IsAdmin)
         {
             claims.Add(new Claim(ClaimTypes.Role, "admin"));
+        }
+        foreach (var role in rolesDTOs)
+        {
+            claims.Add(new Claim(ClaimTypes.Role, role.Action));
         }
         // Nếu User có role thì thêm:
         // claims.Add(new Claim(ClaimTypes.Role, user.Role));

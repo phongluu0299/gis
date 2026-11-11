@@ -1,3 +1,4 @@
+import { appDate } from "@/lib/date-time";
 import { useState } from "react";
 import RanhGioiLayer from "./RanhGioiLayer";
 import PineLineLayer from "./PipeLineLayer";
@@ -20,8 +21,7 @@ const ShowLayers= {
     "BillingPeriodLayer": 4,
     "PineLineLayer": 5,
 }
-const now = new Date();
-const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+const currentMonth = appDate().format("YYYY-MM");
 
 const MapLayers = ({ baseMap, setBaseMap }: BaseMapProps) => {
   const [infoData, setInfoData] = useState<Info[] | null>(null);

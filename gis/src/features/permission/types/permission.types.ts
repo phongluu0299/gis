@@ -1,5 +1,6 @@
 export type ParamListPermission = {
     permissionName?: string;
+    description?: string;
 };
 
 export type CreatePermission = {
@@ -7,8 +8,13 @@ export type CreatePermission = {
     description?: string;
 };
 
-export type ListPermission = {
+export type Permission = {
     permissionID: number;
     permissionName: string;
     description?: string;
+};
+
+export type DeletePermission = {
+    permissionID: number;
+    permissionName: string;
 };

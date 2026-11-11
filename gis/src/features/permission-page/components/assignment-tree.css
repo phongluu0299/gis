@@ -1,0 +1,8 @@
+.assignment-tree .react-checkbox-tree { font-size: 14px; }
+.assignment-tree .rct-node { padding-block: 2px; }
+.assignment-tree .rct-text { border-radius: 8px; padding: 5px 4px; }
+.assignment-tree .rct-text:hover { background: #f1f5f9; }
+.assignment-tree .rct-title { white-space: normal; overflow-wrap: anywhere; }
+.assignment-tree label { display: inline-flex; align-items: center; gap: 8px; }
+.assignment-tree input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--color-primary); }
+.assignment-tree button:focus-visible, .assignment-tree input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }

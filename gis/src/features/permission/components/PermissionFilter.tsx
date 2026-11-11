@@ -4,34 +4,26 @@ import type { ParamListPermission } from "../types/permission.types";
 import { Spinner } from "@/components/ui/spinner";
 
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
+import { AppFieldText } from "@/components/comon/AppForm/AppFieldText";
 
 type PermissionFilterProps = {
-  setSearchParams: (params: ParamListPermission) => void;
-
-  refetch: () => void;
+  onSearch: (params: ParamListPermission) => void;
   isFetching: boolean;
 
   defaultFilters: ParamListPermission;
 };
 
 const PermissionFilter = ({
-  setSearchParams,
-
-  refetch,
+  onSearch,
   isFetching,
   defaultFilters,
 }: PermissionFilterProps) => {
-  const onSearch = (data: ParamListPermission) => {
-    setSearchParams(data);
-    refetch();
-  };
   const { register, handleSubmit } = useForm<ParamListPermission>({
     defaultValues: defaultFilters,
   });
@@ -48,22 +40,11 @@ const PermissionFilter = ({
       </CollapsibleTrigger>
       <CollapsibleContent>
         <form onSubmit={handleSubmit(onSearch)} className="p-4">
-          <div className="grid grid-cols-4 gap-2">
-            <Field>
-              <FieldLabel htmlFor="permissionName">Tên quyền</FieldLabel>
-              <input
-                type="text"
-                placeholder="Tên quyền"
-                {...register("permissionName")}
-                className="
-        h-9 rounded-xl border border-slate-200
-        bg-white px-3 text-[13px] outline-none
-        transition placeholder:text-slate-400
-        focus:border-(--color-primary)
-        focus:ring-4 focus:ring-indigo-50 w-full
-      "
-              />
-            </Field>
+
+          <div className="grid grid-cols-2 gap-2">
+          <AppFieldText label={"Tên quyền"} {...register("permissionName")} placeholder="Tên quyền"></AppFieldText>
+          <AppFieldText label={"Mô tả"} {...register("description")} placeholder="Mô tả"></AppFieldText>
+ 
           </div>
 
           <div className="mt-5 flex justify-end gap-1">

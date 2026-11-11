@@ -16,6 +16,7 @@ import { useState } from "react";
 
 type AppTablePaginationProps<TData> = {
   table: Table<TData>;
+  disabled?: boolean;
 };
 
 function getPaginationItems(currentPage: number, pageCount: number) {
@@ -44,6 +45,7 @@ function getPaginationItems(currentPage: number, pageCount: number) {
 
 export default function AppTablePagination<TData>({
   table,
+  disabled = false,
 }: AppTablePaginationProps<TData>) {
   const [pageInput, setPageInput] = useState("");
 
@@ -51,35 +53,28 @@ export default function AppTablePagination<TData>({
   const pageCount = table.getPageCount();
 
   const handlePageInputSubmit = () => {
-    const value = Number(pageInput);
+    const input = pageInput.trim();
+    const value = Number(input);
     setPageInput("");
-    if (Number.isNaN(value)) return;
-
-    if (value <= 0) {
-      table.setPageIndex(0);
-      return;
-    }
-
-    if (value > pageCount) {
-      table.setPageIndex(pageCount - 1);
-      return;
-    }
-
-    table.setPageIndex(value - 1);
+    // Không gửi pageIndex âm khi tổng số trang bằng 0 hoặc input không hợp lệ.
+    if (disabled || pageCount === 0 || !input || !Number.isInteger(value)) return;
+    table.setPageIndex(Math.max(0, Math.min(value - 1, pageCount - 1)));
   };
 
   return (
     <div className="grid grid-cols-3 items-center border-t border-slate-100 px-6 py-4">
       <div className="flex items-center gap-2 text-[13px] text-slate-500">
-        <span>Rows per page</span>
+        <span>Số dòng/trang</span>
 
         <Select
+          disabled={disabled}
           value={String(table.getState().pagination.pageSize)}
           onValueChange={(value) => {
             table.setPageSize(Number(value));
           }}
         >
           <SelectTrigger
+            aria-label="Số dòng mỗi trang"
             className="
       h-8 w-20 rounded-xl border-slate-200
       bg-white text-[13px] shadow-none
@@ -106,10 +101,14 @@ export default function AppTablePagination<TData>({
       <div className="flex justify-center gap-2">
         <input
           type="text"
+          inputMode="numeric"
+          aria-label="Đi đến trang"
+          disabled={disabled || pageCount === 0}
           value={pageInput}
           onChange={(event) => setPageInput(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
+              event.preventDefault();
               handlePageInputSubmit();
             }
           }}
@@ -117,16 +116,20 @@ export default function AppTablePagination<TData>({
           className="h-8 w-14 rounded-lg border border-slate-200 bg-white px-2 text-center text-[12px] outline-none transition focus:border-(--color-primary)"
         />
         <button
+          type="button"
+          aria-label="Trang đầu"
           onClick={() => table.firstPage()}
-          disabled={!table.getCanPreviousPage()}
+          disabled={disabled || pageCount === 0 || !table.getCanPreviousPage()}
           className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ChevronsLeft className="h-4 w-4" />
         </button>
 
         <button
+          type="button"
+          aria-label="Trang trước"
           onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
+          disabled={disabled || pageCount === 0 || !table.getCanPreviousPage()}
           className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -142,7 +145,11 @@ export default function AppTablePagination<TData>({
             </span>
           ) : (
             <button
+              type="button"
               key={item}
+              aria-label={`Trang ${item + 1}`}
+              aria-current={currentPage === item ? "page" : undefined}
+              disabled={disabled}
               onClick={() => table.setPageIndex(item)}
               className={[
                 "flex h-8 w-8 items-center justify-center rounded-lg text-[13px] transition",
@@ -157,16 +164,20 @@ export default function AppTablePagination<TData>({
         )}
 
         <button
+          type="button"
+          aria-label="Trang sau"
           onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
+          disabled={disabled || pageCount === 0 || !table.getCanNextPage()}
           className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
 
         <button
+          type="button"
+          aria-label="Trang cuối"
           onClick={() => table.lastPage()}
-          disabled={!table.getCanNextPage()}
+          disabled={disabled || pageCount === 0 || !table.getCanNextPage()}
           className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ChevronsRight className="h-4 w-4" />
@@ -174,7 +185,7 @@ export default function AppTablePagination<TData>({
       </div>
 
       <div className="text-right text-[13px] text-slate-500">
-        Page {currentPage + 1} of {pageCount}
+        Trang {pageCount === 0 ? 0 : currentPage + 1} / {pageCount} 
       </div>
     </div>
   );

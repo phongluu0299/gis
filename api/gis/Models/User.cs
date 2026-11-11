@@ -1,4 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿using gis.DTOs.UserDTO;
+using gis.Utils;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace gis.Models
@@ -7,6 +9,25 @@ namespace gis.Models
     {
         public User()
         {
+        }
+
+        public User(AddOrUpdUserDTO dto)
+        {
+            UserID = dto.UserID;
+            EmplID = dto.EmplID;
+            FullName = dto.FullName;
+            Sex = dto.Sex;
+            BirthDay = dto.BirthDay;
+            Address = dto.Address;
+            Email = dto.Email;
+            Phone = dto.Phone;
+            RandomCode = Utilities.RandomString(6);
+            Avatar = dto.Avatar;
+            Active = false;
+            UserName = dto.UserName;
+            Password =  Utilities.RandomString(10);
+            CountLogin = 0;
+            IsAdmin = false;
         }
 
         public int UserID { get; set; }
