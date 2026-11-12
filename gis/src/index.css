@@ -38,18 +38,12 @@ body {
 }
 
 
-/* index.css hoặc globals.css */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  z-index: 0; /* quan trọng, tránh bị đè */
+  z-index: 0;
 }
 
-/* nếu vẫn trắng thì thử thêm */
-.leaflet-pane,
-.leaflet-control {
-  z-index: auto !important;
-}
 .leaflet-interactive:focus {
   outline: none;
 }
@@ -99,4 +93,29 @@ body {
   .app-file-input {
     @apply py-2 file:mr-3 file:rounded-md file:bg-indigo-50 file:px-3 file:text-indigo-700;
   }
+}
+
+/* Reset Leaflet's wrapper spacing around the shadcn card. */
+.water-meter-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.water-meter-popup .leaflet-popup-content {
+  margin: 0;
+}
+
+/* Flip only the popup shell; retain Leaflet's horizontal positioning. */
+.water-meter-popup.map-popup-below {
+  top: 0;
+  bottom: auto !important;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+.water-meter-popup.map-popup-below .leaflet-popup-tip-container {
+  top: -20px;
+  bottom: auto;
+}
+.water-meter-popup.map-popup-below .leaflet-popup-tip {
+  margin-top: 11px;
 }

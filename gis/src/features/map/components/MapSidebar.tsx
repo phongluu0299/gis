@@ -1,7 +1,9 @@
 
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
+import L from "leaflet";
 import {
   Info,
+  ChartColumn,
   Minus,
   Plus,
   Map,
@@ -20,6 +22,21 @@ type MapSidebarProps = BaseMapProps & {
 };
 export default function MapSidebar({ mapZoom, map, data, isPending, isError, baseMap, setBaseMap }: MapSidebarProps) {
   const panelGroup = useId();
+  const sidebarRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return;
+
+    // Stop native events before they reach Leaflet's map container.
+    L.DomEvent.disableClickPropagation(sidebar);
+    L.DomEvent.disableScrollPropagation(sidebar);
+    return () => {
+      L.DomEvent.off(sidebar, "mousedown touchstart dblclick contextmenu", L.DomEvent.stopPropagation);
+      L.DomEvent.off(sidebar, "wheel", L.DomEvent.stopPropagation);
+      delete (sidebar as HTMLElement & { _leaflet_disable_click?: boolean })._leaflet_disable_click;
+    };
+  }, []);
 
   const visibleItems = (data?.data ?? []).filter(
     (item) => mapZoom >= item.minZoom,
@@ -31,6 +48,7 @@ export default function MapSidebar({ mapZoom, map, data, isPending, isError, bas
 
   return (
     <aside
+      ref={sidebarRef}
       className="absolute left-3 top-3 z-1000 rounded-xl bg-white p-1 shadow-lg"
       onPointerDown={(event) => event.stopPropagation()}
       onDoubleClick={(event) => event.stopPropagation()}
@@ -86,6 +104,32 @@ export default function MapSidebar({ mapZoom, map, data, isPending, isError, bas
         <div className="absolute left-full top-0 ml-2 w-60 rounded-xl bg-white p-4 shadow-lg">
           <h3 className="mb-3 text-sm font-semibold">Bản đồ nền</h3>
           <BaseMap baseMap={baseMap} setBaseMap={setBaseMap} />
+        </div>
+      </details>
+
+      <details name={panelGroup}>
+        <summary
+          aria-label="Thống kê"
+          title="Thống kê"
+          className={buttonClass + " list-none [&::-webkit-details-marker]:hidden"}
+        >
+          <ChartColumn size={20} />
+        </summary>
+        <div className="absolute left-full top-0 ml-2 w-60 max-h-[60vh] overflow-y-auto rounded-xl bg-white p-4 shadow-lg">
+          <section className="border-b border-gray-200 pb-4">
+            <h3 className="mb-3 text-sm font-semibold">Thống kê đồng hồ</h3>
+            <div className="space-y-2 text-sm text-gray-600">
+              <div>thống kê a</div>
+              <div>thống kê b</div>
+            </div>
+          </section>
+          <section className="pt-4">
+            <h3 className="mb-3 text-sm font-semibold">Thống kê kỳ ghi thu</h3>
+            <div className="space-y-2 text-sm text-gray-600">
+              <div>thống kê a</div>
+              <div>thống kê b</div>
+            </div>
+          </section>
         </div>
       </details>
 

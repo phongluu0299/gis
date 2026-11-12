@@ -106,7 +106,7 @@ export default function PermissionPage() {
             : <AssignmentTree id="permission-assignment-tree" nodes={permissionNodes} checked={permissions}
               expanded={permissionExpanded} onExpand={setPermissionExpanded} onCheck={changePermissions} disabled={!ready} />}
         </div>
-        <p className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">Kiểm tra hiển thị hợp các trang của những nhóm quyền đang chọn. Đổi nhóm quyền sẽ xóa lựa chọn trang hiện tại.</p>
+        {/* <p className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">Kiểm tra hiển thị hợp các trang của những nhóm quyền đang chọn. Đổi nhóm quyền sẽ xóa lựa chọn trang hiện tại.</p> */}
       </section>
 
       <section aria-labelledby="page-tree-heading" className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-busy={busy}>
@@ -121,7 +121,7 @@ export default function PermissionPage() {
           })}>{update.isPending ? <Spinner /> : <Save size={16} />}Cập nhật</Button>
         </div>
         <div className="min-h-80 flex-1 overflow-auto p-5 lg:max-h-[60vh]">
-          {!checkedSelection && !loading && <p role="status" className="mb-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">Chọn nhóm quyền để gán trang ngay. Bấm Kiểm tra nếu muốn tải dữ liệu đã lưu thay cho lựa chọn hiện tại.</p>}
+          {/* {!checkedSelection && !loading && <p role="status" className="mb-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">Chọn nhóm quyền để gán trang ngay. Bấm Kiểm tra nếu muốn tải dữ liệu đã lưu thay cho lựa chọn hiện tại.</p>} */}
           {pageQuery.isPending ? <p role="status" className="flex items-center gap-2 text-sm text-slate-500"><Spinner />Đang tải danh sách trang...</p>
             : pageNodes.length === 0 ? <p className="text-sm text-slate-500">Chưa có trang.</p>
             : <AssignmentTree id="page-assignment-tree" nodes={pageNodes} checked={pages} expanded={pageExpanded}
@@ -129,11 +129,11 @@ export default function PermissionPage() {
               onCheck={(_, node) => setPages((current) => togglePageBranch(pageNodes, current, node.value, node.checked))}
               disabled={!ready || permissions.length === 0} />}
         </div>
-        <div className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">
+        {/* <div className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">
           <p>Cập nhật thay thế danh sách trang của từng nhóm quyền đang chọn bằng các trang được tích. Bỏ tích tất cả để gỡ toàn bộ trang của các nhóm quyền này.</p>
           <p className="mt-1">Tích cha chọn toàn bộ nhánh con; tích con tự chọn các cha. Bỏ tích cha sẽ bỏ toàn bộ nhánh con.</p>
           <p role="status" className="mt-1 font-medium text-indigo-600">{dirty ? "Có thay đổi chưa lưu." : checkedSelection ? "Dữ liệu đã được tải hoặc lưu." : "Có thể chọn trang và cập nhật ngay, không cần kiểm tra trước."}</p>
-        </div>
+        </div> */}
       </section>
     </div>
   </div>;

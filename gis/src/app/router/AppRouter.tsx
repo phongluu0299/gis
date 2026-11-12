@@ -11,6 +11,8 @@ import ReportPage from "@/features/report/pages/ReportPage";
 import MapPage from "@/features/map/pages/MapPage"; 
 import Permission from "@/features/permission/pages/Permission";
 import User from "@/features/user/pages/User";
+import PermissionGuard from "./PermissionGuard";
+import Blank from "@/Blank";
 const router = createBrowserRouter([
  
   {
@@ -23,15 +25,23 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <ReportPage />,
+            element: <Blank />,
           },
           {
             path: "/permission-user",
-            element: <PermissionUser />,
+            element: (
+              <PermissionGuard requiredRoles="PermissionUser">
+                <PermissionUser />
+              </PermissionGuard>
+            ), 
           },
           {
             path: "/permission-page",
-            element: <PermissionPage />,
+            element: (
+              <PermissionGuard requiredRoles="PermissionPage">
+                <PermissionPage />
+              </PermissionGuard>
+            ), 
           },
           {
             path: "/permission-group",
@@ -39,15 +49,27 @@ const router = createBrowserRouter([
           },
           {
             path: "/permission",
-            element: <Permission />,
+            element: (
+              <PermissionGuard requiredRoles="Permission">
+                <Permission />
+              </PermissionGuard>
+            ), 
           },
           {
             path: "/user",
-            element: <User />,
+            element: (
+              <PermissionGuard requiredRoles="User">
+                <User />
+              </PermissionGuard>
+            ), 
           },
           {
             path: "/map",
-            element: <MapPage />,
+            element: (
+              <PermissionGuard requiredRoles="Map">
+                <MapPage />
+              </PermissionGuard>
+            ), 
           }
         ],
       
@@ -59,6 +81,10 @@ const router = createBrowserRouter([
   {
     path: "*",
     element: <ErrorPage status={404} />,
+  },
+  {
+    path: "/unauthorized",
+    element: <ErrorPage status={403} />,
   },
   {
     path: "/login",

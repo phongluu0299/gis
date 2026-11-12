@@ -105,7 +105,7 @@ export default function PermissionUser() {
             : <AssignmentTree id="user-permission-users" nodes={userNodes} checked={users}
               expanded={userExpanded} onExpand={setUserExpanded} onCheck={changeUsers} disabled={!ready} />}
         </div>
-        <p className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">Kiểm tra hiển thị hợp các quyền của những người dùng đang chọn. Đổi người dùng sẽ xóa lựa chọn quyền hiện tại.</p>
+        {/* <p className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">Kiểm tra hiển thị hợp các quyền của những người dùng đang chọn. Đổi người dùng sẽ xóa lựa chọn quyền hiện tại.</p> */}
       </section>
 
       <section aria-labelledby="permission-tree-heading" className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-busy={busy}>
@@ -120,7 +120,7 @@ export default function PermissionUser() {
           })}>{update.isPending ? <Spinner /> : <Save size={16} />}Cập nhật</Button>
         </div>
         <div className="min-h-80 flex-1 overflow-auto p-5 lg:max-h-[60vh]">
-          {!checkedSelection && !loading && <p role="status" className="mb-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">Chọn người dùng để gán quyền ngay. Bấm Kiểm tra nếu muốn tải dữ liệu đã lưu thay cho lựa chọn hiện tại.</p>}
+          {/* {!checkedSelection && !loading && <p role="status" className="mb-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">Chọn người dùng để gán quyền ngay. Bấm Kiểm tra nếu muốn tải dữ liệu đã lưu thay cho lựa chọn hiện tại.</p>} */}
           {permissionQuery.isPending ? <p role="status" className="flex items-center gap-2 text-sm text-slate-500"><Spinner />Đang tải danh sách quyền...</p>
             : permissionNodes.length === 0 ? <p className="text-sm text-slate-500">Chưa có quyền.</p>
             : <AssignmentTree id="user-permission-permissions" nodes={permissionNodes} checked={permissions} expanded={permissionExpanded}
@@ -128,10 +128,10 @@ export default function PermissionUser() {
               onCheck={setPermissions}
               disabled={!ready || users.length === 0} />}
         </div>
-        <div className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">
+        {/* <div className="border-t border-slate-100 bg-slate-50 px-5 py-4 text-xs leading-5 text-slate-500">
           <p>Cập nhật thay thế danh sách quyền của từng người dùng đang chọn bằng các quyền được tích. Bỏ tích tất cả để gỡ toàn bộ quyền của các người dùng này.</p>
           <p role="status" className="mt-1 font-medium text-indigo-600">{dirty ? "Có thay đổi chưa lưu." : checkedSelection ? "Dữ liệu đã được tải hoặc lưu." : "Có thể chọn quyền và cập nhật ngay, không cần kiểm tra trước."}</p>
-        </div>
+        </div> */}
       </section>
     </div>
   </div>;

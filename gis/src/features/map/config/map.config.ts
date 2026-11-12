@@ -35,13 +35,13 @@ export const BASE_MAPS = {
     attribution: "Tiles © Esri",
     maxZoom: 18,
   },
-  voyager: {
-  name: "Đường phố đẹp",
-  url: "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_51tq_1_0f360c9bafad736b5e9e5726",
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  maxZoom: 20,
-},
+//   voyager: {
+//   name: "Đường phố đẹp",
+//   url: "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_51tq_1_0f360c9bafad736b5e9e5726",
+//   attribution:
+//     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+//   maxZoom: 20,
+// },
 //   dark: {
 //     name: "Vùng tối",
 //     url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",

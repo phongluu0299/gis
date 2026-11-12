@@ -30,6 +30,10 @@ namespace gis.Services
             {
                 return new Result<LoginResponse>(StatusCodes.Status404NotFound, "Người dùng không tồn tại");
             }
+            if(user.Active == false)
+            {
+                return new Result<LoginResponse>(StatusCodes.Status403Forbidden, "Tài khoản đã bị khóa");
+            }
             if (VerifyPassword(loginRequest.password, user))
             {
                 var refreshToken = GenerateRefreshToken(user);

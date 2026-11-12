@@ -197,11 +197,13 @@ namespace gis.Controllers
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             var username = User.Identity?.Name;
             var fullname = User.FindFirst(ClaimTypes.GivenName)?.Value;
+            var roles = User.FindAll(ClaimTypes.Role).Select(c => c.Value).ToList();
             return Ok(new
             {
                 userId,
                 username,
-                fullname
+                fullname,
+                roles
             });
         }
 
