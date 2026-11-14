@@ -1,10 +1,10 @@
 ﻿
 
-using gis.DTOs.DongHoKhachHangDTO;
+using gis.DTOs.GISDongHoKhachHangDTO;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace gis.DTOs.GhiThuTheoKyDTO
+namespace gis.DTOs.GISGhiThuTheoKyDTO
 {
     public class GhiThuTheoKyByBoundDTO : DongHoKHByBoundDTO
     {
@@ -18,7 +18,7 @@ namespace gis.DTOs.GhiThuTheoKyDTO
     }
     public class GhiThuTheoKyByBoundDTOWithInfo
     {
-        public long id { get; set; }
+        public decimal id { get; set; }
         public string? MaDB { get; set; }
 
         public string? HoTenKH { get; set; }
@@ -31,7 +31,7 @@ namespace gis.DTOs.GhiThuTheoKyDTO
 
         public decimal? LuongTieuThu { get; set; }
 
-        public string? TrangThaiTT { get; set; }
+        public bool? TrangThaiTT { get; set; }
 
         public string? MaNV { get; set; }
 

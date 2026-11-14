@@ -16,12 +16,12 @@ namespace gis.Extensions
             services.AddScoped<LegendService>();
             services.AddScoped<PipelineService>();
             services.AddScoped<WaterSupplyStationService>();
-            services.AddScoped<DongHoKhachHangService>();
-            services.AddScoped<GhiThuTheoKyService>();
+            services.AddScoped<GISGhiThuTheoKyService>();
             services.AddScoped<PermissionService>();
             services.AddScoped<PageService>();
             services.AddScoped<PermissionPageService>();
             services.AddScoped<PermissionUserService>();
+            services.AddScoped<GISDongHoKhachHangService>();
             return services;
         }
     }

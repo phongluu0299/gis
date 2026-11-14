@@ -1,11 +1,11 @@
 ﻿
 using NetTopologySuite.Geometries;
 
-namespace gis.DTOs.DongHoKhachHangDTO
+namespace gis.DTOs.GISDongHoKhachHangDTO
 {
     public class DongHoKHByBoundDTO
     {
-        public long ID { get; set; }
+        public decimal ID { get; set; }
         public Point? Location { get; set; }
       
     }

@@ -52,3 +52,6 @@ export function serializeBirthDay(value: Date | null | undefined): string | null
   if (!appDate(value).isValid()) throw new Error("Ngày sinh không hợp lệ");
   return `${formatDateInput(value)}T00:00:00`;
 }
+export function formatDateToString(value: Date | null | undefined): string {
+  return value && appDate(value).isValid() ? appDate(value).format("DD/MM/YYYY HH:mm:ss") : "";
+}

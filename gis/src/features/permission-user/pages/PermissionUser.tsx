@@ -14,8 +14,8 @@ export default function PermissionUser() {
   const [permissions, setPermissions] = useState<string[]>([]);
   const [userExpanded, setUserExpanded] = useState<string[]>([]);
   const [permissionExpanded, setPermissionExpanded] = useState<string[]>([]);
-  const [checkedSelection, setCheckedSelection] = useState(false);
-  const [savedPermissions, setSavedPermissions] = useState<string[]>([]);
+ // const [checkedSelection, setCheckedSelection] = useState(false);
+ // const [savedPermissions, setSavedPermissions] = useState<string[]>([]);
   const userQuery = useQuery({
     queryKey: ["user", "get", {}],
     queryFn: () => userService.get({}),
@@ -32,33 +32,32 @@ export default function PermissionUser() {
   })), [permissionQuery.data]);
   const loadError = userQuery.error || permissionQuery.error;
   const loading = userQuery.isPending || permissionQuery.isPending;
-  const dirty = permissions.length !== savedPermissions.length || permissions.some((id) => !savedPermissions.includes(id));
 
   const check = useMutation({
     mutationFn: permissionUserService.check,
     onSuccess: (ids) => {
       const available = new Set(permissionQuery.data?.data.map((item) => item.permissionID));
       if (ids.some((id) => !available.has(id))) {
-        setCheckedSelection(false);
+        // setCheckedSelection(false);
         toast.error("Có quyền đã gán không nằm trong danh sách quyền. Vui lòng tải lại danh sách trước khi cập nhật.");
         return;
       }
       const selected = [...new Set(ids.map(String))];
       setPermissions(selected);
-      setSavedPermissions(selected);
-      setCheckedSelection(true);
+      // setSavedPermissions(selected);
+      // setCheckedSelection(true);
       setPermissionExpanded(permissionQuery.data?.data.map((item) => String(item.permissionID)) ?? []);
     },
     onError: (error) => {
-      setCheckedSelection(false);
+      // setCheckedSelection(false);
       toast.error(error.message || "Không thể kiểm tra phân quyền người dùng");
     },
   });
   const update = useMutation({
     mutationFn: permissionUserService.update,
-    onSuccess: (_, payload) => {
-      setSavedPermissions(payload.permissionIDs.map(String));
-      setCheckedSelection(true);
+    onSuccess: (_) => {
+      // setSavedPermissions(payload.permissionIDs.map(String));
+      // setCheckedSelection(true);
       toast.success("Cập nhật phân quyền người dùng thành công");
     },
     onError: (error) => toast.error(error.message || "Không thể cập nhật phân quyền người dùng"),
@@ -69,8 +68,8 @@ export default function PermissionUser() {
   function changeUsers(ids: string[]) {
     setUsers(ids);
     setPermissions([]);
-    setSavedPermissions([]);
-    setCheckedSelection(false);
+    // setSavedPermissions([]);
+    // setCheckedSelection(false);
     check.reset();
     update.reset();
   }
@@ -95,7 +94,7 @@ export default function PermissionUser() {
               <p className="text-xs text-slate-500">Đã chọn {users.length} / {userNodes.length}</p></div>
           </div>
           <Button variant="outline" disabled={!ready || users.length === 0} onClick={() => {
-            setCheckedSelection(false);
+            // setCheckedSelection(false);
             check.mutate(users.map(Number));
           }}>{check.isPending ? <Spinner /> : <CheckCheck size={16} />}Kiểm tra</Button>
         </div>

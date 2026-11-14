@@ -40,13 +40,17 @@ namespace gis.Repositories
         {
             return Context.Set<TEntity>().FindAsync(id);
         }
-        public ValueTask<TEntity> GetByIdAsyncDecimal(decimal id)
+        public ValueTask<TEntity> GetByIdAsync(decimal id)
         {
             return Context.Set<TEntity>().FindAsync(id);
         }
         public void Update(TEntity entity)
         {
             Context.Set<TEntity>().Update(entity);
+        }
+        public void UpdateRange(IEnumerable<TEntity> entities)
+        {
+            Context.Set<TEntity>().UpdateRange(entities);
         }
         public void Remove(TEntity entity)
         {

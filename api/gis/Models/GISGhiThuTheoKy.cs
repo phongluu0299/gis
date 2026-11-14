@@ -1,14 +1,14 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using gis.DTOs.GhiThuTheoKyDTO;
+using gis.DTOs.GISGhiThuTheoKyDTO;
 using NetTopologySuite.Geometries;
 
 namespace gis.Models 
 {
-    public class GhiThuTheoKy
+    public class GISGhiThuTheoKy
     {
-        public GhiThuTheoKy() { }
-        public GhiThuTheoKy(AddGhiThuDTO req) 
+        public GISGhiThuTheoKy() { }
+        public GISGhiThuTheoKy(AddGhiThuDTO req) 
         {
             MaDB = req.MaDB;
             HoTenKH = req.HoTenKH;  
@@ -26,46 +26,35 @@ namespace gis.Models
                 req.LocationY <= 180 &&
                 req.LocationX >= -90 &&
                 req.LocationX <= 90) ? new Point((double)req.LocationY, (double)req.LocationX) { SRID = 4326 } : null;
+            GhiChuID = req.GhiChuID;
         }
         [Key]
-        public long GhiThuID { get; set; }
+        public decimal ChiSoNuocID { get; set; }
 
-        [StringLength(50)]
+		public int GhiChuID { get; set; }
+
         public string? MaDB { get; set; }
 
-        [StringLength(500)]
         public string? HoTenKH { get; set; }
 
-        [Column(TypeName = "numeric(18,0)")]
         public decimal? ChiSoCu { get; set; }
 
-        [Column(TypeName = "numeric(18,0)")]
         public decimal? ChiSoMoi { get; set; }
 
-        [Column(TypeName = "numeric(18,4)")]
         public decimal? ThanhTien { get; set; }
 
-        [Column(TypeName = "numeric(18,0)")]
-        public decimal? LuongTieuThu { get; set; }
+        public int? LuongTieuThu { get; set; }
 
-        [StringLength(255)]
-        public string? TrangThaiTT { get; set; }
+        public bool? TrangThaiTT { get; set; }
 
-        [StringLength(50)]
         public string? MaNV { get; set; }
 
-        [StringLength(100)]
         public string? TenNV { get; set; }
 
-        [Column(TypeName = "decimal(10,7)")]
-        [Range(-180, 180)]
-        public decimal? LocationX { get; set; }
+        public double? LocationX { get; set; }
 
-        [Column(TypeName = "decimal(10,7)")]
-        [Range(-90, 90)]
-        public decimal? LocationY { get; set; }
+        public double? LocationY { get; set; }
 
-        [Column(TypeName = "geography")]
         public Point? Location { get; set; }
 
         public DateTime? NgayGhi { get; set; }

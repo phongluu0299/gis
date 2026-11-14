@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using gis.Data;
-using gis.DTOs.DongHoKhachHangDTO;
+using gis.Data.TTNS;
+using gis.DTOs.GISDongHoKhachHangDTO;
 using gis.Extensions;
 using gis.Helpers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -18,9 +19,17 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString =
     builder.Configuration.GetConnectionString("Default");
 
+var TTNSConnectionString =
+    builder.Configuration.GetConnectionString("TTNS");
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseSqlServer(connectionString, x => x.UseNetTopologySuite());
+});
+
+builder.Services.AddDbContext<TTNSDbContext>(options =>
+{
+    options.UseSqlServer(TTNSConnectionString, x => x.UseNetTopologySuite());
 });
 // Add services to the container.
 var jwt = builder.Configuration.GetSection("Jwt");
@@ -73,7 +82,7 @@ builder.Services.AddFluentValidationAutoValidation(options =>
     options.OverrideDefaultResultFactoryWith<CustomValidationResultFactory>();
 });
 
-builder.Services.AddValidatorsFromAssemblyContaining<AddDongHoKHValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<GISDongHoKHAddValidator>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>

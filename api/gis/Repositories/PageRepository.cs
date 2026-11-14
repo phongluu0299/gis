@@ -1,5 +1,5 @@
 ﻿using gis.Data;
-using gis.DTOs.DongHoKhachHangDTO;
+using gis.DTOs.GISDongHoKhachHangDTO;
 using gis.DTOs.PageDTO;
 using gis.Helpers;
 using gis.Models;

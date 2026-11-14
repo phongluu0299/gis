@@ -1,6 +1,6 @@
 ﻿using gis.Data;
 using gis.DTOs;
-using gis.DTOs.GhiThuTheoKyDTO;
+using gis.DTOs.GISGhiThuTheoKyDTO;
 using gis.DTOs.UserDTO;
 using gis.Helpers;
 using gis.Models;

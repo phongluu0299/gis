@@ -1,18 +1,27 @@
-import PermissionUser from "@/features/permission-user/pages/PermissionUser";
-import PermissionPage from "@/features/permission-page/pages/PermissionPage";
+import { lazy } from "react";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
-
 import MainLayout from "@/app/layouts/MainLayout";
-
 import ErrorPage from "@/features/errors/pages/ErrorPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import ProtectedRoute from "./ProtectedRoute";
-import ReportPage from "@/features/report/pages/ReportPage";
-import MapPage from "@/features/map/pages/MapPage"; 
-import Permission from "@/features/permission/pages/Permission";
-import User from "@/features/user/pages/User";
 import PermissionGuard from "./PermissionGuard";
 import Blank from "@/Blank";
+
+const PermissionUser = lazy(
+  () => import("@/features/permission-user/pages/PermissionUser")
+);
+const PermissionPage = lazy(
+  () => import("@/features/permission-page/pages/PermissionPage")
+);
+const Permission = lazy(
+  () => import("@/features/permission/pages/Permission")
+);
+const User = lazy(
+  () => import("@/features/user/pages/User")
+);
+const MapPage = lazy(
+  () => import("@/features/map/pages/MapPage")
+);
 const router = createBrowserRouter([
  
   {

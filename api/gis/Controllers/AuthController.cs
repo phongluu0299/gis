@@ -240,7 +240,7 @@ namespace gis.Controllers
                             cookieConfig["SameSite"] ?? "1"
                         )
                     ),
-                    Path = "/api/auth"
+                    Path = "/"
                 }
             );
 

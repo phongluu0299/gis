@@ -7,6 +7,8 @@ import {
   Minus,
   Plus,
   Map,
+  EyeOff,
+  Eye,
 } from "lucide-react";
 
 import type { Result } from "@/types/basetype";
@@ -19,8 +21,10 @@ type MapSidebarProps = BaseMapProps & {
   data: Result<LegendItem[]> | undefined;
   isPending: boolean;
   isError: boolean;
+  hideMarkers: { [key: string]: boolean };
+  setHideMarkers: (hideMarkers: { [key: string]: boolean }) => void;
 };
-export default function MapSidebar({ mapZoom, map, data, isPending, isError, baseMap, setBaseMap }: MapSidebarProps) {
+export default function MapSidebar({ mapZoom, map, data, isPending, isError, baseMap, setBaseMap, hideMarkers, setHideMarkers }: MapSidebarProps) {
   const panelGroup = useId();
   const sidebarRef = useRef<HTMLElement>(null);
 
@@ -84,7 +88,10 @@ export default function MapSidebar({ mapZoom, map, data, isPending, isError, bas
                     alt=""
                     className="size-6 shrink-0 object-contain"
                   />
-                  <span>{item.name}</span>
+                  <span className="flex items-center gap-2">{item.name} 
+                    <b className="cursor-pointer" onClick={() => setHideMarkers({ ...hideMarkers, [item.legendID]: !hideMarkers[item.legendID] })}>{hideMarkers[item.legendID] ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </b>
+                      </span>
                 </li>
               ))}
             </ul>

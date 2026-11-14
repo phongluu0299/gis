@@ -26,11 +26,11 @@ export const mapService = {
     const east = bound.getEast();
     const north = bound.getNorth();
     const south = bound.getSouth();
-    const response = await axiosClient.get<Result<WaterMeterByBound[]>>(`/watermeter/by-bound?west=${west}&east=${east}&north=${north}&south=${south}`);
+    const response = await axiosClient.get<Result<WaterMeterByBound[]>>(`/water-meter/by-bound?west=${west}&east=${east}&north=${north}&south=${south}`);
     return response.data;
   },
   getWaterMeterById: async (id: number): Promise<Result<WaterMeter>> => {
-    const response = await axiosClient.get<Result<WaterMeter>>(`/watermeter/${id}`);
+    const response = await axiosClient.get<Result<WaterMeter>>(`/water-meter/${id}`);
     return response.data;
   },
 
@@ -40,11 +40,11 @@ export const mapService = {
     const east = bound.getEast();
     const north = bound.getNorth();
     const south = bound.getSouth();
-    const response = await axiosClient.get<Result<BillingPeriodByBound[]>>(`/billingperiod/by-bound?west=${west}&east=${east}&north=${north}&south=${south}&year=${year}&month=${month}`);
+    const response = await axiosClient.get<Result<BillingPeriodByBound[]>>(`/billing-period/by-bound?west=${west}&east=${east}&north=${north}&south=${south}&year=${year}&month=${month}`);
     return response.data;
   },
   getBillingPeriodById: async (id: number): Promise<Result<BillingPeriod>> => {
-    const response = await axiosClient.get<Result<BillingPeriod>>(`/billingperiod/${id}`);
+    const response = await axiosClient.get<Result<BillingPeriod>>(`/billing-period/${id}`);
     return response.data;
   }
 };

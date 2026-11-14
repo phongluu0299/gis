@@ -18,9 +18,7 @@ namespace gis.Data
         public DbSet<Permission> Permissions { get; set; }
         public DbSet<PermissionUser> PermissionUsers { get; set; }
         public DbSet<PermissionPage> PermissionPages { get; set; }
-        public DbSet<DongHoKhachHang> DongHoKhachHangs { get; set; }
         public DbSet<RanhGioi> RanhGiois { get; set; }
-        public DbSet<GhiThuTheoKy> GhiThuTheoKys { get; set; }
         public DbSet<Legend> Legends { get; set; }
         public DbSet<Pipeline> Pipelines { get; set; }
         public DbSet<WaterSupplyStation> WaterSupplyStations { get; set; }
@@ -32,9 +30,7 @@ namespace gis.Data
             modelBuilder.ApplyConfiguration(new PermissionConfiguration());
             modelBuilder.ApplyConfiguration(new PermissionUserConfiguration());
             modelBuilder.ApplyConfiguration(new PermissionPageConfiguration());
-            modelBuilder.ApplyConfiguration(new DongHoKhachHangConfiguration());
             modelBuilder.ApplyConfiguration(new RanhGioiConfiguration());
-            modelBuilder.ApplyConfiguration(new GhiThuTheoKyConfiguration());
             modelBuilder.ApplyConfiguration(new LegendConfiguration());
             modelBuilder.ApplyConfiguration(new PipelineConfiguration());
             modelBuilder.ApplyConfiguration(new WaterSupplyStationConfiguration());

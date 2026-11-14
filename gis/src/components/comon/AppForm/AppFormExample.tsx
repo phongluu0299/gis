@@ -11,8 +11,6 @@ import {
   AppFieldAsyncCombobox,
   type AppFieldOption,
 } from "./index";
-import { Copy } from "lucide-react";
-import { Card } from "@/components/ui/card";
 
 type ExampleValues = {
   name: string;

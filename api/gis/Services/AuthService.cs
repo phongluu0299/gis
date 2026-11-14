@@ -5,6 +5,7 @@ using gis.Models;
 using gis.Utils;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
+using System.Threading.Tasks;
 
 namespace gis.Services
 {
@@ -37,7 +38,7 @@ namespace gis.Services
             if (VerifyPassword(loginRequest.password, user))
             {
                 var refreshToken = GenerateRefreshToken(user);
-                var data = GetToken(user, refreshToken);
+                var data = await GetToken(user, refreshToken);
                 return new Result<LoginResponse>(StatusCodes.Status200OK, "Đăng nhập thành công", data);
             }
             else
@@ -59,9 +60,9 @@ namespace gis.Services
 
             return refreshToken;
         }
-        private LoginResponse GetToken(User user, string refreshToken)
+        private async Task<LoginResponse> GetToken(User user, string refreshToken)
         {
-            var listRole = _unitOfWork.UserRepository.GetListRole(user.UserID).Result;
+            var listRole = await _unitOfWork.UserRepository.GetListRole(user.UserID);
             var token = _jwtHelper.GenerateToken(user, listRole);
             return new LoginResponse
             {
@@ -107,7 +108,14 @@ namespace gis.Services
                     "Người dùng không tồn tại"
                 );
             }
-
+            if(user.Active == false)
+            {
+                _cache.Remove($"refresh:{oldTokenHash}");
+                return new Result<object>(
+                    StatusCodes.Status403Forbidden,
+                    "Tài khoản đã bị khóa"
+                );
+            }
             // Rotate: xóa refresh token cũ
             _cache.Remove($"refresh:{oldTokenHash}");
 

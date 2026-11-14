@@ -14,8 +14,7 @@ export default function PermissionPage() {
   const [pages, setPages] = useState<string[]>([]);
   const [permissionExpanded, setPermissionExpanded] = useState<string[]>([]);
   const [pageExpanded, setPageExpanded] = useState<string[]>([]);
-  const [checkedSelection, setCheckedSelection] = useState(false);
-  const [savedPages, setSavedPages] = useState<string[]>([]);
+  // const [checkedSelection, setCheckedSelection] = useState(false);
   const permissionQuery = useQuery({
     queryKey: ["permission", "get", {}],
     queryFn: () => permissionService.get({}),
@@ -33,33 +32,32 @@ export default function PermissionPage() {
   const pageNodes = pageQuery.data?.nodes ?? [];
   const loadError = permissionQuery.error || pageQuery.error;
   const loading = permissionQuery.isPending || pageQuery.isPending;
-  const dirty = pages.length !== savedPages.length || pages.some((id) => !savedPages.includes(id));
 
   const check = useMutation({
     mutationFn: permissionPageService.check,
     onSuccess: (ids) => {
       const available = new Set(pageQuery.data?.items.map((item) => item.pageID));
       if (ids.some((id) => !available.has(id))) {
-        setCheckedSelection(false);
+        // setCheckedSelection(false);
         toast.error("Có trang đã gán không nằm trong danh sách page. Vui lòng tải lại danh sách trước khi cập nhật.");
         return;
       }
       const selected = [...new Set(ids.map(String))];
       setPages(includePageAncestors(pageNodes, selected));
-      setSavedPages(selected);
-      setCheckedSelection(true);
+      // setSavedPages(selected);
+     // setCheckedSelection(true);
       setPageExpanded(pageQuery.data?.items.map((item) => String(item.pageID)) ?? []);
     },
     onError: (error) => {
-      setCheckedSelection(false);
+      // setCheckedSelection(false);
       toast.error(error.message || "Không thể kiểm tra phân quyền trang");
     },
   });
   const update = useMutation({
     mutationFn: permissionPageService.update,
-    onSuccess: (_, payload) => {
-      setSavedPages(payload.pageIDs.map(String));
-      setCheckedSelection(true);
+    onSuccess: (_) => {
+      // setSavedPages(payload.pageIDs.map(String));
+    //  setCheckedSelection(true);
       toast.success("Cập nhật phân quyền trang thành công");
     },
     onError: (error) => toast.error(error.message || "Không thể cập nhật phân quyền trang"),
@@ -70,8 +68,8 @@ export default function PermissionPage() {
   function changePermissions(ids: string[]) {
     setPermissions(ids);
     setPages([]);
-    setSavedPages([]);
-    setCheckedSelection(false);
+    // setSavedPages([]);
+   // setCheckedSelection(false);
     check.reset();
     update.reset();
   }
@@ -96,7 +94,7 @@ export default function PermissionPage() {
               <p className="text-xs text-slate-500">Đã chọn {permissions.length} / {permissionNodes.length}</p></div>
           </div>
           <Button variant="outline" disabled={!ready || permissions.length === 0} onClick={() => {
-            setCheckedSelection(false);
+        //    setCheckedSelection(false);
             check.mutate(permissions.map(Number));
           }}>{check.isPending ? <Spinner /> : <CheckCheck size={16} />}Kiểm tra</Button>
         </div>

@@ -1,20 +1,23 @@
 using gis.Data;
-using gis.DTOs.DongHoKhachHangDTO;
-using gis.DTOs.GhiThuTheoKyDTO;
+using gis.Data.TTNS;
+using gis.DTOs.GISGhiThuTheoKyDTO;
 using gis.Helpers;
 using gis.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 namespace gis.Repositories
 {
-    public class GhiThuTheoKyRepository : Repository<GhiThuTheoKy>
+    public class GISGhiThuTheoKyRepository : Repository<GISGhiThuTheoKy>
     {
-        private readonly AppDbContext _context;
-        public GhiThuTheoKyRepository(AppDbContext context) : base(context)
+        private readonly TTNSDbContext _context;
+        public GISGhiThuTheoKyRepository(TTNSDbContext context) : base(context)
         {
             _context = context;
         }
-    
+        public async Task<IEnumerable<GISGhiThuTheoKy>> GetByIdsAsync(List<decimal> Ids)
+        {
+            return await _context.GhiThuTheoKys.Where(c => Ids.Contains(c.ChiSoNuocID)).ToListAsync();
+        }
         public async Task<IEnumerable<GhiThuTheoKyByBoundDTO>> GetByBound(Dictionary<string,string> param)
         {
             var p = new List<SqlParameter>();
@@ -25,14 +28,14 @@ namespace gis.Repositories
             return await _context.SqlQueryAsync<GhiThuTheoKyByBoundDTO>("EXEC GetGhiThuTheoKyByBound " + string.Join(", ", param.Select(x => "@" + x.Key).ToArray()), p.ToArray());
         }
 
-        public async ValueTask<GhiThuTheoKyByBoundDTOWithInfo> GetInfoByIdAsync(long id)
+        public async ValueTask<GhiThuTheoKyByBoundDTOWithInfo> GetInfoByIdAsync(decimal id)
         {
-            var old = await _context.GhiThuTheoKys.FirstOrDefaultAsync(c => c.GhiThuID == id);
+            var old = await _context.GhiThuTheoKys.FirstOrDefaultAsync(c => c.ChiSoNuocID == id);
             if (old != null)
             {
                 return new GhiThuTheoKyByBoundDTOWithInfo
                 {
-                    id = old.GhiThuID,
+                    id = old.ChiSoNuocID,
                     ChiSoCu = old.ChiSoCu,
                     ChiSoMoi = old.ChiSoMoi,
                     NgayGhi = old.NgayGhi?.ToString("dd/MM/yyyy"),

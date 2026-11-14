@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, Droplets, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { formatDateToString } from "@/lib/date-time";
 type WaterMeterLayerProps = {
   mapBounds: L.LatLngBounds;
 };
@@ -48,11 +49,11 @@ const toInfo = (WaterMeter: WaterMeter | null): Info[] => {
     },
     {
       title: "Ngày sản xuất",
-      description: `${WaterMeter?.nsx || ""}`,
+      description: `${WaterMeter?.nsx ? formatDateToString(WaterMeter?.nsx) : ""}`,
     },
     {
       title: "Thời hạn sử dụng",
-      description: `${WaterMeter?.thoiHanSuDung || ""}`,
+      description: `${WaterMeter?.thoiHanSuDung ? formatDateToString(WaterMeter?.thoiHanSuDung) : ""}`,
     },
   );
 

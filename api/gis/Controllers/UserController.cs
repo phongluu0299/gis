@@ -9,7 +9,7 @@ namespace gis.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    //[Authorize]
+    [Authorize(Roles = "User")]
     public class UserController : Controller
     {
         private readonly UserService userService;

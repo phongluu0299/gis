@@ -17,12 +17,13 @@ namespace gis.Extensions
             services.AddScoped<LegendRepository>();
             services.AddScoped<PipelineRepository>();
             services.AddScoped<WaterSupplyStationRepository>();
-            services.AddScoped<DongHoKhachHangRepository>();
-            services.AddScoped<GhiThuTheoKyRepository>();
+            services.AddScoped<GISGhiThuTheoKyRepository>();
             services.AddScoped<PermissionRepository>();
             services.AddScoped<PageRepository>();
             services.AddScoped<PermissionPageRepository>();
             services.AddScoped<PermissionUserRepository>();
+            services.AddScoped<GISDongHoKhachHangRepository>();
+
             return services;
         }
     }
