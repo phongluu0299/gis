@@ -63,11 +63,24 @@ namespace gis.Controllers
                 }
 
                 return Ok(
-                    new Result<User>()
+                    new Result<UserInfoDTO>()
                     {
                         Code = StatusCodes.Status200OK,
                         Message = "",
-                        Data = data
+                        Data = new UserInfoDTO
+                        {
+                            UserID = id,
+                            UserName = data.UserName,
+                            Active = data.Active,
+                            FullName = data.FullName,
+                            BirthDay = data.BirthDay,
+                            Sex = data.Sex,
+                            Address = data.Address,
+                            Phone = data.Phone,
+                            Email = data.Email,
+                            EmplID = data.EmplID,
+                            Avatar = data.Avatar,
+                        }
                     }
                 );
             }

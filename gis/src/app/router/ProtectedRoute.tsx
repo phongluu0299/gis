@@ -5,11 +5,13 @@ import { authService } from "@/features/auth/services/authservice";
 import { LoaderCircle } from "lucide-react";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useEffect } from "react";
+import { isAxiosError } from "axios";
 export default function ProtectedRoute() {
   const location = useLocation();
 const setUser = useAuthStore((state) => state.setUser);
+  const user = useAuthStore((state) => state.user);
 
-  const { data,isLoading, isError } = useQuery({
+  const { data,isLoading, isError, error, refetch } = useQuery({
     queryKey: ["auth", "me"],
     queryFn: authService.me,
     retry: false,
@@ -17,11 +19,12 @@ const setUser = useAuthStore((state) => state.setUser);
 
 useEffect(() => {
   if (data) {
-    setUser(data); // Nếu API trả Result<AuthUser> thì dùng data.data
+    setUser(data);
   }
 }, [data, setUser]);
 
-  if (isLoading) {
+  // Wait for the store update before mounting PermissionGuard children.
+  if (isLoading || (!isError && data && user !== data)) {
     return (
       <div
       className="
@@ -53,7 +56,16 @@ useEffect(() => {
   }
 
   if (isError) {
-    return <Navigate to="/login" replace state={{ from: location }} />;
+    if (isAxiosError(error) && [401, 403].includes(error.response?.status ?? 0)) {
+      return <Navigate to="/login" replace state={{ from: location }} />;
+    }
+
+    return (
+      <div role="alert" className="flex min-h-screen flex-col items-center justify-center gap-4">
+        <p>Không thể kiểm tra phiên đăng nhập. Vui lòng thử lại.</p>
+        <button type="button" onClick={() => void refetch()}>Thử lại</button>
+      </div>
+    );
   }
 
   return <Outlet />;

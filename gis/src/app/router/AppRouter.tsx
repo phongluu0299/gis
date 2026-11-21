@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import type { ComponentType } from "react";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import MainLayout from "@/app/layouts/MainLayout";
 import ErrorPage from "@/features/errors/pages/ErrorPage";
@@ -6,22 +6,21 @@ import LoginPage from "@/features/auth/pages/LoginPage";
 import ProtectedRoute from "./ProtectedRoute";
 import PermissionGuard from "./PermissionGuard";
 import Blank from "@/Blank";
+import RouteProgress from "./RouteProgress";
 
-const PermissionUser = lazy(
-  () => import("@/features/permission-user/pages/PermissionUser")
-);
-const PermissionPage = lazy(
-  () => import("@/features/permission-page/pages/PermissionPage")
-);
-const Permission = lazy(
-  () => import("@/features/permission/pages/Permission")
-);
-const User = lazy(
-  () => import("@/features/user/pages/User")
-);
-const MapPage = lazy(
-  () => import("@/features/map/pages/MapPage")
-);
+// Route lazy loading is tracked by the router's navigation state.
+function lazyPage(load: () => Promise<{ default: ComponentType }>, role?: string) {
+  return async () => {
+    const { default: Page } = await load();
+    return {
+      Component: function RoutePage() {
+        return role ? (
+          <PermissionGuard requiredRoles={role}><Page /></PermissionGuard>
+        ) : <Page />;
+      },
+    };
+  };
+}
 const router = createBrowserRouter([
  
   {
@@ -38,47 +37,27 @@ const router = createBrowserRouter([
           },
           {
             path: "/permission-user",
-            element: (
-              <PermissionGuard requiredRoles="PermissionUser">
-                <PermissionUser />
-              </PermissionGuard>
-            ), 
+            lazy: lazyPage(() => import("@/features/permission-user/pages/PermissionUser"), "PermissionUser"),
           },
           {
             path: "/permission-page",
-            element: (
-              <PermissionGuard requiredRoles="PermissionPage">
-                <PermissionPage />
-              </PermissionGuard>
-            ), 
+            lazy: lazyPage(() => import("@/features/permission-page/pages/PermissionPage"), "PermissionPage"),
           },
           {
             path: "/permission-group",
-            element: <Permission />,
+            lazy: lazyPage(() => import("@/features/permission/pages/Permission")),
           },
           {
             path: "/permission",
-            element: (
-              <PermissionGuard requiredRoles="Permission">
-                <Permission />
-              </PermissionGuard>
-            ), 
+            lazy: lazyPage(() => import("@/features/permission/pages/Permission"), "Permission"),
           },
           {
             path: "/user",
-            element: (
-              <PermissionGuard requiredRoles="User">
-                <User />
-              </PermissionGuard>
-            ), 
+            lazy: lazyPage(() => import("@/features/user/pages/User"), "User"),
           },
           {
             path: "/map",
-            element: (
-              <PermissionGuard requiredRoles="Map">
-                <MapPage />
-              </PermissionGuard>
-            ), 
+            lazy: lazyPage(() => import("@/features/map/pages/MapPage"), "Map"),
           }
         ],
       
@@ -102,5 +81,10 @@ const router = createBrowserRouter([
 ]);
 
 export default function AppRouter() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouteProgress router={router} />
+      <RouterProvider router={router} />
+    </>
+  );
 }

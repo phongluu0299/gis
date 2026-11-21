@@ -33,6 +33,7 @@ export default function MapMonthSearch({  period, setPeriod }: MapMonthSearchPro
           onChange={(event) => setPeriod(event.target.value)}
           required
           className="app-input-field"
+          lang="vi"
         />
       
       </InputGroup>

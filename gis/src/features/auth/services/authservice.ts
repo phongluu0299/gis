@@ -1,6 +1,7 @@
 import { axiosClient } from "@/lib/axios";
 import type { Result } from "@/types/basetype";
 import type { LoginResponse } from "../types/authtype";
+import type { AuthUser } from "@/stores/useAuthStore";
 
 export type LoginRequest = {
   username: string;
@@ -15,8 +16,8 @@ export const authService = {
   },
 
   me: async () => {
-    const response = await axiosClient.get("/auth/me");
-    return response.data ?? null;
+    const response = await axiosClient.get<AuthUser>("/auth/me");
+    return response.data;
   },
 
   logout: async () => {

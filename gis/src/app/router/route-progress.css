@@ -1,0 +1,19 @@
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: 3px;
+  pointer-events: none;
+  background: #4452ef;
+  box-shadow: 0 0 8px rgba(68, 77, 239, 0.55);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-progress {
+    transition: none;
+  }
+}

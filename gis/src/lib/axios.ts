@@ -2,6 +2,7 @@ import axios, {
   type AxiosError,
   type InternalAxiosRequestConfig,
 } from "axios";
+import { useAuthStore } from "@/stores/useAuthStore";
 
 interface CustomAxiosRequestConfig
   extends InternalAxiosRequestConfig {
@@ -38,9 +39,9 @@ const refreshAccessToken = async (): Promise<string> => {
     .post("/auth/refresh")
     .then((response) => {
       const newAccessToken =
-        response.data.data.accessToken;
+        response.data?.data?.accessToken;
 
-      if (!newAccessToken) {
+      if (typeof newAccessToken !== "string" || !newAccessToken) {
         throw new Error(
           "API refresh không trả accessToken"
         );
@@ -127,7 +128,16 @@ axiosClient.interceptors.response.use(
         // Retry lại request bị 401 ban đầu
         return axiosClient(originalRequest);
       } catch (refreshError) {
+        // Network/server failures do not mean the session has expired.
+        const status = axios.isAxiosError(refreshError)
+          ? refreshError.response?.status
+          : undefined;
+        if (status !== 401 && status !== 403) {
+          return Promise.reject(refreshError);
+        }
+
         localStorage.removeItem("accessToken");
+        useAuthStore.getState().clearUser();
 
         // Tránh redirect lặp nếu đang ở login
         if (

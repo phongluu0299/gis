@@ -18,6 +18,7 @@ export default function UserDropdown() {
   const logoutMutation = useMutation({
     mutationFn: authService.logout,
     onSuccess: async () => {
+      localStorage.removeItem("accessToken");
       queryClient.removeQueries({
         queryKey: ["auth", "me"],
       });

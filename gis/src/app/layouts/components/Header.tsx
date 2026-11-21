@@ -20,10 +20,12 @@ const { data, isLoading } = useQuery({
   return (
     <header className="flex h-14 items-center justify-between rounded-xl bg-white px-6 shadow-[0_12px_35px_rgba(15,23,42,0.08)]">
       <div className="flex items-center gap-4">
-        <div className="flex px-3 gap-0.5 ">
-          <div className="relative rounded-2xl bg-[var(--color-primary)] text-xl font-bold text-white shadow-lg shadow-indigo-200">
-            <img src="/src/assets/react.svg" alt="" />
-          </div>
+        <div className="flex items-center px-3 gap-2 ">
+        <img
+  src="/water-map-icon.png"
+  alt=""
+  className="size-9 shrink-0 rounded-lg object-contain"
+/>
 
           <div className="overflow-hidden whitespace-nowrap transition-all duration-300 max-w-45 opacity-100">
             <div className="text-xl font-bold text-(var(--color-primary))">

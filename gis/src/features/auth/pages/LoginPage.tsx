@@ -53,7 +53,7 @@ const loginMutation = useMutation({
                 shadow-lg shadow-indigo-200
               "
             >
-              LGSP
+              <img src="/water-map-icon.png" alt="Avatar" />
             </div>
           </div>
         </div>
