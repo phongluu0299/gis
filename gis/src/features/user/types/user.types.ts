@@ -38,3 +38,11 @@ export type DeleteUser= {
     userID: number,
     userName: string
 }
+export type UpdateActiveUser = {
+    userID: number,
+    active: boolean | null | undefined
+}
+export type UpdatePasswordUser = {
+    userID: number,
+    password: string
+}

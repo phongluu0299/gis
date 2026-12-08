@@ -2,7 +2,7 @@ import { parseApiDate, serializeBirthDay } from "@/lib/date-time";
 import type { Result } from "@/types/basetype";
 import type { ParamGetUsers,  GetUsers, User } from "../types/user.types";
 import { axiosClient } from "@/lib/axios";
-import type { CreateUserFormValues, UpdateUserFormValues } from "../schemas/user.schema";
+import type { CreateUserFormValues, UpdatePasswordUserFormValues, UpdateUserFormValues } from "../schemas/user.schema";
 
 type UserResponse<T> = Omit<T, "birthDay"> & { birthDay?: string | null };
 
@@ -42,6 +42,21 @@ export const userService = {
         const response = await axiosClient.delete<Result<number>>(`/user/${id}`);
         if (response.data.code >= 400) {
             throw new Error(response.data.message || "Không thể xóa người dùng");
+        }
+        return response.data;
+    },
+    updateActive: async (payload: { id: number; active: boolean | null | undefined }): Promise<Result<number>> => {
+        console.log(payload, "updateActive");
+        const response = await axiosClient.patch<Result<number>>(`/user/${payload.id}/active`, { active: payload.active });
+        if (response.data.code >= 400) {
+            throw new Error(response.data.message || "Không thể cập nhật trạng thái người dùng");
+        }
+        return response.data;
+    },
+    updatePassword: async (payload: UpdatePasswordUserFormValues, id: number): Promise<Result<number>> => {
+        const response = await axiosClient.patch<Result<number>>(`/user/${id}/password`, payload);
+        if (response.data.code >= 400) {
+            throw new Error(response.data.message || "Không thể cập nhật mật khẩu người dùng");
         }
         return response.data;
     }

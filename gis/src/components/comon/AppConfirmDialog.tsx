@@ -64,7 +64,7 @@ export function AppConfirmDialog({
         role="alertdialog"
         aria-busy={busy}
         showCloseButton={false}
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-6 text-slate-900 shadow-2xl ring-slate-200 sm:max-w-md"
+        className="max-h-[calc(100dvh-2rem)] top-4 translate-y-0 overflow-y-auto rounded-2xl bg-white p-6 text-slate-900 shadow-2xl ring-slate-200 sm:max-w-md"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           setFailed(false);

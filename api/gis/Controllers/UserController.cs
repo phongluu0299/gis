@@ -189,5 +189,69 @@ namespace gis.Controllers
                 });
             }
         }
+        [HttpPatch("{id}/active")]
+        public async Task<IActionResult> UpdateActive([FromBody] UserActiveDTO userActiveDTO, int id)
+        {
+            try
+            {
+                var oldId = await userService.UpdateActiveAsync(id, userActiveDTO.Active);
+                if (oldId == null)
+                {
+                    return NotFound(new Result<string>
+                    {
+                        Code = StatusCodes.Status404NotFound,
+                        Message = "Không tìm thấy người dùng"
+                        
+                    });
+                }
+             
+                return Ok(new Result<string>
+                {
+                    Code = StatusCodes.Status200OK,
+                    Message = "Cập nhật trạng thái người dùng thành công",
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new Result<string>
+                {
+                    Code = StatusCodes.Status500InternalServerError,
+                    Message = "Lỗi hệ thống",
+                    Data = ex.Message
+                });
+            }
+        }
+        [HttpPatch("{id}/password")]
+        public async Task<IActionResult> UpdatePassword([FromBody] UserPassDTO userPassDTO, int id)
+        {
+            try
+            {
+                var oldId = await userService.UpdatePasswordAsync(id, userPassDTO.Password);
+                if (oldId == null)
+                {
+                    return NotFound(new Result<string>
+                    {
+                        Code = StatusCodes.Status404NotFound,
+                        Message = "Không tìm thấy người dùng"
+                        
+                    });
+                }
+             
+                return Ok(new Result<string>
+                {
+                    Code = StatusCodes.Status200OK,
+                    Message = "Cập nhật mật khẩu người dùng thành công",
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new Result<string>
+                {
+                    Code = StatusCodes.Status500InternalServerError,
+                    Message = "Lỗi hệ thống",
+                    Data = ex.Message
+                });
+            }
+        }
     }
 }

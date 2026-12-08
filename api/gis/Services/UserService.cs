@@ -1,6 +1,7 @@
 ﻿using gis.DTOs;
 using gis.DTOs.UserDTO;
 using gis.Models;
+using gis.Utils;
 
 namespace gis.Services
 {
@@ -79,6 +80,30 @@ namespace gis.Services
             _unitOfWork.UserRepository.Remove(entity);
             return await _unitOfWork.SaveChangesAsync();
         }
-
+        public async Task<int?> UpdateActiveAsync(int id, bool active)
+        {
+            var user = await GetByIdAsync(id);
+            if (user == null)
+            {
+                return null;
+            }
+            user.Active = active;
+            _unitOfWork.UserRepository.Update(user);
+             await _unitOfWork.SaveChangesAsync();
+            return user.UserID;
+        }
+        public async Task<int?> UpdatePasswordAsync(int id, string pass)
+        {
+            var user = await GetByIdAsync(id);
+            if (user == null)
+            {
+                return null;
+            }
+            string hash = Utilities.Sha256(user.RandomCode + pass + user.RandomCode + user.RandomCode);
+            user.Password = hash;
+            _unitOfWork.UserRepository.Update(user);
+             await _unitOfWork.SaveChangesAsync();
+            return user.UserID;
+        }
     }
 }

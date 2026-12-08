@@ -5,7 +5,7 @@ import type { ReportRequest, ReportResponse } from "../types/reporttype";
 import { appDate } from "@/lib/date-time";
 import { toast } from "sonner";
 import AppTableNoPagination from "@/components/comon/AppTable/AppTableNoPagination";
-import { downloadBase64File } from "@/utils/downloadBase64File";
+import { downloadBase64File } from "@/utils/ultils";
 import ReportMainFiltert from "../components/ReportMainFiltert";
 import { reportColumns } from "../components/ReportColumns";
 

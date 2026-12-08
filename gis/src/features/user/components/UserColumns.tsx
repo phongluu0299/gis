@@ -8,10 +8,14 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
 type UserColumnActions = {
   onEdit: (id: number) => void;
   onDelete: (row: User) => void;
+  onUpdateActive: (id: number, status: boolean) => void;
+  onUpdatePassword: (id: number) => void;
 };
 export const userColumns = ({
   onEdit,
   onDelete,
+  onUpdateActive,
+  onUpdatePassword,
 }: UserColumnActions): ColumnDef<GetUsers>[] => [
   {
     header: "#",
@@ -125,11 +129,11 @@ export const userColumns = ({
             <PencilIcon />
             Chỉnh sửa
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={() => onUpdatePassword(row.original.userID)}>
             <KeyIcon />
             Cập nhật mật khẩu
           </DropdownMenuItem>
-           <DropdownMenuItem>
+           <DropdownMenuItem onClick={() => onUpdateActive(row.original.userID, Boolean(!row.original.active))}>
             <UserLock />
             Cập nhật trạng thái
           </DropdownMenuItem>

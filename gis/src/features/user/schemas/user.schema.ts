@@ -80,5 +80,18 @@ export const updateUserSchema = z.object({
     .max(50, "Mã người dùng không được vượt quá 50 ký tự"),
 });
 
+export const updatePasswordUserSchema = z.object({
+  password: z
+    .string()
+    .trim()
+    .min(8, "Mật khẩu phải có ít nhất 8 ký tự")
+    .max(50, "Mật khẩu không được vượt quá 50 ký tự")
+    .regex(
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{4,}$/,
+      "Mật khẩu phải chứa ít nhất 1 chữ hoa, 1 chữ thường, 1 số và 1 ký tự đặc biệt"
+    )
+});
+
 export type CreateUserFormValues = z.infer<typeof createUserSchema>;
 export type UpdateUserFormValues = z.infer<typeof updateUserSchema>;
+export type UpdatePasswordUserFormValues = z.infer<typeof updatePasswordUserSchema>;

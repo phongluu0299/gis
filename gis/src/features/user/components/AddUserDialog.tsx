@@ -123,7 +123,6 @@ export default function AddUserDialog() {
               label="Tài khoản"
               id="add-user-username"
               required
-              autoFocus
               autoComplete="off"
               error={errors.userName}
               {...register("userName")}
@@ -132,7 +131,6 @@ export default function AddUserDialog() {
               label="Mã người dùng"
               id="add-user-emplID"
               required
-              autoFocus
               autoComplete="off"
               error={errors.emplID}
               {...register("emplID")}
@@ -140,7 +138,6 @@ export default function AddUserDialog() {
               <AppFieldText
               label="Email"
               id="add-user-email"
-              autoFocus
               autoComplete="off"
               error={errors.email}
               {...register("email")}
@@ -149,7 +146,6 @@ export default function AddUserDialog() {
                <AppFieldText
               label="Phone"
               id="add-user-phone"
-              autoFocus
               autoComplete="off"
               error={errors.phone}
               {...register("phone")}
@@ -158,7 +154,6 @@ export default function AddUserDialog() {
                <AppFieldText
               label="Địa chỉ"
               id="add-user-address"
-              autoFocus
               autoComplete="off"
               error={errors.address}
               {...register("address")}
